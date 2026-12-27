@@ -1,8 +1,9 @@
 // What unmodified snow does after an error, on each of its error and restore paths (docs/ghost-log/snow/recovery-paths.md).
 //
-// 1. GHSA-hxgq-9wwm-g797, on release 0.10.0: a message that fails and is written again uses a key and nonce for two different texts.
-//    Fixed at the pin and at upstream's main of 2026-12-25.
-// 2. At the pin, a session in which every call is preceded by every call that must fail ends with the same messages, transcript hash and
+// 1. F1, at the pin and at upstream's main of 2026-12-25: a message that fails after its static key was encrypted, then succeeds, uses
+//    one key and nonce twice. The two texts and their additional data are the same.
+// 2. GHSA-hxgq-9wwm-g797, on release 0.10.0: the same retry uses a key and nonce for two different texts. Fixed at the pin.
+// 3. At the pin, a session in which every call is preceded by every call that must fail ends with the same messages, transcript hash and
 //    transport keys as one without errors.
 #![allow(dead_code)]
 use std::sync::{Arc, Mutex};
@@ -10,9 +11,15 @@ use std::sync::{Arc, Mutex};
 #[derive(Clone, PartialEq, Debug)]
 struct Use { key: [u8; 32], nonce: u64, ad: Vec<u8>, plain: Vec<u8> }
 
-/// How many pairs of encryptions there are of two different texts with one key and nonce.
-fn two_texts(v: &[Use]) -> usize {
-    v.iter().enumerate().map(|(i, a)| v[..i].iter().filter(|b| (a.key, a.nonce) == (b.key, b.nonce) && (&a.ad, &a.plain) != (&b.ad, &b.plain)).count()).sum()
+/// Pairs of encryptions with one key and nonce, and whether text and additional data are the same too.
+fn reuses(v: &[Use]) -> Vec<bool> {
+    let mut out = Vec::new();
+    for (i, a) in v.iter().enumerate() {
+        for b in &v[..i] {
+            if (a.key, a.nonce) == (b.key, b.nonce) { out.push((&a.ad, &a.plain) == (&b.ad, &b.plain)); }
+        }
+    }
+    out
 }
 
 macro_rules! version { ($name:ident, $snow:ident) => { mod $name {
@@ -88,11 +95,28 @@ macro_rules! version { ($name:ident, $snow:ident) => { mod $name {
     }
 
     /// The buffer has room for the static key and not for the payload; then it has.
-    pub fn short_buffer() -> (usize, bool) {
+    pub fn short_buffer() -> (Vec<bool>, bool) {
         let (mut a, mut b) = at_third("Noise_XX_25519_ChaChaPoly_SHA256", None);
         assert_eq!(a.write(b"three", 60).unwrap_err(), "Input");
         let m = a.write(b"three", 200).unwrap();
-        (two_texts(&a.used()), b.read(&m, 200).as_deref() == Ok(b"three"))
+        (reuses(&a.used()), b.read(&m, 200).as_deref() == Ok(b"three"))
+    }
+    /// The DH function fails once.
+    pub fn failing_dh() -> (Vec<bool>, bool) {
+        let (mut a, mut b) = at_third("Noise_XX_25519_ChaChaPoly_SHA256", None);
+        *a.off.lock().unwrap() = true;
+        assert_eq!(a.write(b"three", 200).unwrap_err(), "Dh");
+        *a.off.lock().unwrap() = false;
+        let m = a.write(b"three", 200).unwrap();
+        (reuses(&a.used()), b.read(&m, 200).as_deref() == Ok(b"three"))
+    }
+    /// The pre-shared key is given after the first attempt.
+    pub fn late_psk() -> (Vec<bool>, bool) {
+        let (mut a, mut b) = at_third("Noise_XXpsk3_25519_ChaChaPoly_SHA256", None);
+        assert_eq!(a.write(b"three", 200).unwrap_err(), "State(MissingPsk)");
+        a.h.set_psk(3, &[9; 32]).unwrap();
+        let m = a.write(b"three", 200).unwrap();
+        (reuses(&a.used()), b.read(&m, 200).as_deref() == Ok(b"three"))
     }
 } } }
 version!(pin, snow);
@@ -187,10 +211,13 @@ fn session(faults: bool) -> (Shown, usize) {
 }
 
 fn main() {
+    for (name, short, dh, psk) in [("pin", pin::short_buffer(), pin::failing_dh(), pin::late_psk()), ("main b202ffc", head::short_buffer(), head::failing_dh(), head::late_psk())] {
+        println!("F1 at {name}: one key and nonce used twice after a short buffer {short:?}, a failing DH {dh:?}, a late psk {psk:?} (true: for the same text)");
+        assert!([&short, &dh, &psk].iter().all(|x| x.0 == [true] && x.1), "one reuse each, for the same text, and the other party accepts the message");
+    }
     let old = old::short_buffer();
-    println!("GHSA-hxgq-9wwm-g797 on 0.10.0: pairs of different texts with one key and nonce: {}; the other party accepts the message: {}", old.0, old.1);
-    assert!(old.0 > 0, "0.10.0 uses one key and nonce for two texts");
-    for new in [pin::short_buffer(), head::short_buffer()] { assert!(new == (0, true), "fixed"); }
+    println!("GHSA-hxgq-9wwm-g797 on 0.10.0: {old:?} (false: for two different texts)");
+    assert!(old.0.contains(&false), "0.10.0 uses one key and nonce for two texts");
     let (clean, none) = session(false);
     let (faulty, n) = session(true);
     assert_eq!(none, 0);

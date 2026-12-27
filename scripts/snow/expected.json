@@ -3047,5 +3047,40 @@
     "proof { assert(false); }"
    ]
   ]
+ },
+ "[F1] upstream's code: the static key is encrypted before the rest of the message is known to be possible": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "let byte_index = byte_index + self"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "m.s_written(y1, *j, i as int, d, t0);"
+   ]
+  ]
+ },
+ "[F1] the rest is checked for its size only": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "forall|k: int| from <= k < i ==> lacking(c, s, #[trigger] ts[k]) is None,"
+   ]
+  ]
+ },
+ "[F1] the rest is checked for its keys only": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "rest_checked(c, s, present(c, s), from as int, byte_index + payload_len + TAGLEN, room as int, match r { Ok(_) => None, Err(e) => Some(refusal(e).unwrap()) }),"
+   ]
+  ]
+ },
+ "[F1] another fix: the size is checked first": {
+  "errors": 0,
+  "at": []
  }
 }

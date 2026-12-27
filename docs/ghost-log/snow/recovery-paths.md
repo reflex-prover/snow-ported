@@ -12,7 +12,7 @@ port with upstream on every such path, in random order.
 | R1 a message is not written: turn, end of the handshake | handshakestate.rs:220, 222 | Error, nothing changed | clause 3 | Same |
 | R2 a message is not written: the ephemeral key | 230 (room), 234 (`Rng`) | Error, restored; the pair that was drawn stays in `e` | clause 3; `unchanged` | Same |
 | R3 a message is not written: the static key | 247 (none), 251 (room), 256 (`Exhausted`) | Error, restored | clause 3 | Same. `Exhausted` cannot occur: the count is below 1000 |
-| R4 a message is not written: the rest | 263 (psk), 267 with 168, 170 (`Dh`), 276 (length), 279 | Error, restored | clauses 1 and 3 | The same errors. F1: undisclosed |
+| R4 a message is not written: what follows an encrypted static key | 263 (psk), 267 with 168, 170 (`Dh`), 276 (length), 279 | Error, restored, but the static key was encrypted | clauses 1 and 3 | F1: the same errors, before the encryption |
 | R5 the state after a message that was not written | 204, 211-213, 475-486; symmetricstate.rs:175-184 | `rs`, `re`, `h`, `ck`, the cipher's key and nonce go back; `pattern_position` and `my_turn` had not changed yet | clause 3 | Same |
 | R6 a message is not read: length, turn, end of the handshake | 313, 315, 317 | Error, nothing changed | clause 3 | Same |
 | R7 a message is not read: too short for a key | 327, 340, 347 | Error, restored | clause 3 | Same |

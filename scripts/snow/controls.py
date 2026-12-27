@@ -28,6 +28,22 @@ ERR = P + "error.rs"
 CON = P + "contracts.rs"
 
 RESTORE = "        if checkpoint.inner.has_key {\n            self.cipherstate.set(&checkpoint.inner.cipher_key, checkpoint.cipher_n);\n        }\n"
+CHECK = """        if self.symmetricstate.has_key() {
+            match self.check_rest(i + 1, byte_index + self.s.inner.pub_len() + tag_len, payload.len(), message.len(), Ghost(c), Ghost(w.s)) {
+                Ok(()) => {},
+                Err(err) => {
+                    proof { m.rest_refused(*j, i as int, d, t0, refusal(err).unwrap()); self.fails(at, *j, m, d, err); }
+                    return Err(err);
+                },
+            }
+            proof { m.s_begins(j, i as int, d, t0); }
+        }
+"""
+LENGTH = """        let target_len = byte_index + payload_len + TAGLEN;
+        if target_len > room || target_len > MAXMSGLEN {
+            return Err(Error::Input);
+        }
+"""
 DRAWN = "            match journal::draw(&mut self.e.inner, &mut *self.rng, Tracked(j)) { // [port, T1, T4]\n"
 WRITE_RESTORE = """                proof { reveal(HandshakeState::unwritten); }
                 self.restore(checkpoint, Ghost(*old(self)), Ghost(c), Ghost(s));
@@ -87,6 +103,17 @@ CASES = [
     ("a rekeying is not recorded as an encryption", [
         (J, "        j.note(at.old, at.e, at.made, rekey_seal(k));\n", "")], None),
     # ---- clause 1: no key and nonce twice ----
+    ("[F1] upstream's code: the static key is encrypted before the rest of the message is known to be possible", [
+        (H, CHECK, "")], None),
+    ("[F1] the rest is checked for its size only", [
+        (H, "                Token::Psk(n) => if self.psks[usize::from(n)].is_none() {\n                    return Err(StateProblem::MissingPsk.into());\n                },\n", "")], None),
+    ("[F1] the rest is checked for its keys only", [
+        (H, LENGTH + "        Ok(())\n", "        Ok(())\n")], None),
+    ("[F1] another fix: the size is checked first", [
+        (H, "        proof { self.opens(c, s, s, ts); }\n        let mut i = from;\n", "        proof { self.opens(c, s, s, ts); }\n" + LENGTH + "        let mut i = from;\n"),
+        (H, "            i += 1;\n        }\n        proof { reveal(rest_checked); }\n" + LENGTH + "        Ok(())\n", "            i += 1;\n        }\n        proof { reveal(rest_checked); }\n        Ok(())\n"),
+        (H, "                forall|k: int| from <= k < i ==> lacking(c, s, #[trigger] ts[k]) is None,\n            decreases ts.len() - i,\n        {\n            proof { reveal(rest_checked);", "                forall|k: int| from <= k < i ==> lacking(c, s, #[trigger] ts[k]) is None, target_len == byte_index + payload_len + TAGLEN, target_len <= room, target_len <= MAXMSGLEN,\n            decreases ts.len() - i,\n        {\n            proof { reveal(rest_checked);"),
+    ], "ok"),
     ("[GHSA-hxgq-9wwm-g797] upstream's code of 0.10.0: the cipher is not restored after an error", [
         (SY, RESTORE, "")], None),
     ("the cipher is restored with its count at zero", [

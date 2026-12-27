@@ -14,7 +14,7 @@ The snow case of [ReFlex](https://github.com/reflex-prover/reflex). It has three
 - the tokens of the handshake are processed in the order of the pattern, and the two transport keys are there exactly at its end;
 - a call that returns an error leaves the session as it was. This is snow's own contract, not the Noise specification's.
 
-The port carries one fix, [F1](docs/ghost-log/snow/findings.md) (undisclosed), so this is a claim about the corrected port, not about upstream as it stands. The crypto
+The port carries one fix, [F1](docs/ghost-log/snow/findings.md), so this is a claim about the corrected port, not about upstream as it stands. The crypto
 functions, the parser of protocol names and the application are the host's. Nothing is said about secrecy or authenticity. The specification has not been
 reviewed by a person.
 

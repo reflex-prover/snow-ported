@@ -8,7 +8,7 @@ each) and what was sent (the encryptions and the answers); and it keeps the host
 3. the answer is recorded and the segment is closed (`answer`).
 
 `begin` needs `can`, so a call is recorded only once it is known how it ends. A handshake message is therefore recorded when its first encryption is
-due, or at its end if it has none. By then nothing can go wrong any more. An ephemeral key that was
+due, or at its end if it has none. By then nothing can go wrong any more: that is what fix F1 is for. An ephemeral key that was
 drawn before stands in the ledger only (`waiting`) until the call is recorded.
 
 | Obligation | Where it stands |

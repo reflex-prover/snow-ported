@@ -41,4 +41,4 @@ The trusted manifest of the port has 0 items, as that of the specification: ther
 `external_body` and one `assume` put in, it reports both. It reads line by line and
 does not find an `assume` with a space behind it; `surface.py` does, and asks what Verus read for functions whose body it did not check.
 
-`diff.sh` allows one difference, F1: undisclosed, and does not report how often it met it. The controls of F1, and a run that counts it, are kept outside this repository.
+`diff.sh` allows one difference, F1's: for a message that is refused, upstream may have encrypted the static key, and the port must have encrypted nothing. It counts how often it met it.

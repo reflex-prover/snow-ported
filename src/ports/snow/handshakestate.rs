@@ -1140,7 +1140,7 @@ impl HandshakeState {
             return Err(Error::Input);
         }
         proof { m.at_s(*j, i as int, d, t0); }
-        // [fix F1] undisclosed
+        // [fix F1] What can still go wrong is found out before the first encryption: after it, the next attempt would use this key and nonce again.
         if self.symmetricstate.has_key() {
             match self.check_rest(i + 1, byte_index + self.s.inner.pub_len() + tag_len, payload.len(), message.len(), Ghost(c), Ghost(w.s)) {
                 Ok(()) => {},
@@ -1375,7 +1375,7 @@ impl HandshakeState {
         Ok(byte_index)
     }
 
-    /// [fix F1] undisclosed
+    /// [fix F1] Whether the tokens from `from` on, none of which adds to the message, and the payload can still be written.
     fn check_rest(&self, from: usize, byte_index: usize, payload_len: usize, room: usize, Ghost(c): Ghost<Setup>, Ghost(s): Ghost<State>) -> (r: Result<(), Error>)
         requires
             self.mid(c, s), !finished(c, s), from <= present(c, s).len(), message_shaped(present(c, s)),

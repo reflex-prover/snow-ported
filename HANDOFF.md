@@ -1,13 +1,10 @@
 # snow: handoff
 
-**Finding F1 has not been reported upstream.** The files call it `F1: undisclosed` and leave out its description, witness and controls. They do not hide where it is: the port's fix shows that, and
-so does the rule in `scripts/snow/diff.rs` that allows for it when the port runs against unmodified upstream. The owner of this repository decided on 2026-12-27 to publish the case in this state.
-
 The specification has not been reviewed by a person.
 
 ## Claim
 
-Verus accepts the port and rejects these 269 named controls, under the [host contract](docs/ghost-log/snow/host-contract.md).
+Verus accepts the port and rejects these 272 named controls, under the [host contract](docs/ghost-log/snow/host-contract.md).
 
 The port is one party of a Noise session in snow at `0d4eb159`: the builder, the handshake, and both transport modes. For any choices of the application, any sequence of its
 calls and any octets that arrive, the clauses of the [property map](docs/ghost-log/snow/property-map.md) hold, clause 1 for keys as derivations. None is marked `not proved`.
@@ -21,7 +18,7 @@ calls and any octets that arrive, the clauses of the [property map](docs/ghost-l
 - **Shape:** several nodes no, interleaving no, restart no. Every clause speaks of the keys, tokens and state of one party.
 - **`source: code`:** which error stands for which reason; a static key of the other party that was given and is then replaced by the one that arrives; what the
   application's own keys do to the counts; what `was_write_payload_encrypted` says; the names of the modifiers that a pattern admits ([spec.md](docs/ghost-log/snow/spec.md#choices)).
-- **Fixes in the port:** one, F1: undisclosed. The claim is about the port with this fix, not about upstream as it stands.
+- **Fixes in the port:** one, F1: what can still fail is checked before the static key is encrypted. The claim is about the port with this fix, not about upstream as it stands.
 - **Trusted items:** none, in the port or in the specification.
 
 ## Assumptions and omissions
@@ -53,10 +50,10 @@ Those of [spec.md](docs/ghost-log/snow/spec.md#assumptions-and-omissions). The o
 `scripts/snow/negative_controls.py` changes a copy of the case and checks it. [controls.py](scripts/snow/controls.py) names the changes, and
 [expected.json](scripts/snow/expected.json) has the errors that each has to give.
 
-- 269 wrong versions are rejected: upstream's fixed bugs put back, a wrong step in each clause, records and effects that do not match, weaker definitions and contracts, a weaker
+- 272 wrong versions are rejected: upstream's code put back at F1 and at its fixed bugs, a wrong step in each clause, records and effects that do not match, weaker definitions and contracts, a weaker
   model, `assert(false)` at the end of the theorems and of the functions, all 69 wrong ports of the reviews, and the
-  two of the second check. 240 are rejected by Verus and 29 by `surface.py`. One change is there twice, once for each of them, so 268 are different.
-- 4 private controls do the same for F1: 3 are rejected, and another fix is accepted. They are not in this repository.
+  two of the second check. 243 are rejected by Verus and 29 by `surface.py`. One change is there twice, once for each of them, so 271 are different.
+- Another fix of F1 is accepted, so the claim does not depend on the way it was fixed.
 
 ## How far the specification was tested
 
@@ -73,12 +70,13 @@ such function, and no definition, contract or proof changed. What closed it has 
 
 ## Findings
 
-- F1: undisclosed. `diff.sh` allows for it and does not report how often it met it. A private run of the same comparison counts it.
+- F1: a message that fails after its static key was encrypted uses that key and nonce again when it is written once more. The text is the same both times, and we know of no way to use it. It is in
+  0.10.3, the newest release, and has not been reported to snow ([findings](docs/ghost-log/snow/findings.md)).
 - GHSA-hxgq-9wwm-g797 and GHSA-7g9j-g5jg-3vv3 are public and fixed in upstream before the pin. Putting them back is rejected ([findings](docs/ghost-log/snow/findings.md)).
 
 ## Decisions a reviewer may want to change
 
-- F1 is treated as security-relevant, because upstream's `SECURITY.md` asks for private reports.
+- F1 is treated as an ordinary bug and is described in full. This repository was private until 2026-12-27, when the project's owner decided so.
 - Clause 3 follows snow where it goes beyond Noise. An application that deletes the session after an error, as Noise asks, is one of its runs.
 - When several reasons to refuse a call hold, the model leaves open which one is given.
 - The host is asked that `generate` asks the generator once and takes what it gives as the private key, that a hash object keeps no more than its last input, and that `decrypt` leaves in the
@@ -86,7 +84,7 @@ such function, and no definition, contract or proof changed. What closed it has 
 
 ## History
 
-This repository begins with one squashed commit. The commits before it are not published, since the early ones describe F1. The documents name one of them, `6a3b7f3`, which the second independent
+This repository begins with one squashed commit. The commits before it are not published: they were left out when F1 was held back. The documents name one of them, `6a3b7f3`, which the second independent
 check looked at. Every check was run again on the squashed commit, and [evidence/](docs/ghost-log/snow/evidence/) has those runs.
 
 ## Not applicable from the control list

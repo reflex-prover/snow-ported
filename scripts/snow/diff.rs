@@ -4,8 +4,8 @@
 // that fails and a DH that refuses some keys. Each party's calls are then made on the port, through the function that the claim is
 // about. Compared: what the builder says, every reply, what every reading function returns after every call, and every encryption, its
 // key, nonce, additional data and text; and every call that changes one of the host's objects, in its order, with what it was given: so
-// the objects hold the same after a session, too. The one difference allowed is F1: undisclosed; how often it is met is counted outside
-// this repository.
+// the objects hold the same after a session, too. The one difference allowed is fix F1's: a message that is refused encrypts nothing in
+// the port. How often that is met is counted.
 mod host;
 use host::{Host, Log, Use, Work};
 use port::builder;
@@ -382,7 +382,7 @@ fn session(seed: u64, stats: &mut Stats) {
         let Outcome::Ran { first, told } = port_run(&p, &wishes[i], &held, &keys, i == 0, q.ops, host) else { panic!("seed {seed}: the port did not build {}", p.name()) };
         assert!(same_seen(&first, &q.first), "seed {seed}: the session as it starts");
         assert_eq!(told.len(), q.told.len());
-        // every encryption, but for F1: undisclosed
+        // every encryption, but those of messages that upstream then refused (F1)
         let theirs = q.host.log.lock().unwrap().clone();
         let mut expected: Vec<Use> = Vec::new();
         let mut at = 0;
@@ -392,7 +392,8 @@ fn session(seed: u64, stats: &mut Stats) {
             let used = &theirs[at..q.cut[n].0];
             at = q.cut[n].0;
             if matches!(b.reply, Reply::Refused(_)) {
-                assert!(used.is_empty() || kinds[n] == "write", "seed {seed}, party {i}, call {n} ({}): a difference that is not F1", kinds[n]);
+                assert!(used.is_empty() || kinds[n] == "write", "seed {seed}, party {i}, call {n} ({}): a refused call other than a message encrypted", kinds[n]);
+                if !used.is_empty() { count(stats, "F1: upstream encrypted for a message it then refused"); }
             } else {
                 expected.extend_from_slice(used);
             }
@@ -409,7 +410,7 @@ fn session(seed: u64, stats: &mut Stats) {
                 for p in at.iter().copied() {
                     let same = a[p..].iter().zip(theirs).take_while(|(x, y)| x == y).count();
                     if same == theirs.len() { next.push(p + same); }
-                    if matches!(t.reply, Reply::Refused(_)) && kinds[n] == "write" { // F1: undisclosed
+                    if matches!(t.reply, Reply::Refused(_)) && kinds[n] == "write" { // F1: the port refuses it sooner
                         next.extend(p..=p + same);
                         // the last one puts the key back
                         next.extend((p..=p + same).filter(|q| a.get(*q).is_some_and(|x| x.0 == "set a cipher key" && Some(x) == theirs.last())).map(|q| q + 1));
@@ -437,6 +438,7 @@ fn session(seed: u64, stats: &mut Stats) {
         let careless = kinds.iter().any(|k| k.starts_with("rekey") && !k.ends_with("ing")) || kinds.contains(&"stateless send");
         let twice = |v: &[Use]| { let mut seen = HashMap::new(); v.iter().any(|u| seen.insert((u.key, u.nonce), ()).is_some()) };
         if !careless { assert!(!twice(&ours), "seed {seed}: the port used a key and nonce twice"); }
+        if !careless && twice(&theirs) { count(stats, "F1: upstream used a key and nonce twice"); }
     }
     count(stats, "sessions run");
 }
@@ -470,7 +472,8 @@ fn run() {
             "send: done", "send: Input", "send: State(OneWay)", "receive: done", "receive: Decrypt", "receive: State(OneWay)", "receive: State(Exhausted)",
             "stateless send: done", "stateless send: State(Exhausted)", "stateless receive: done", "stateless receive: Decrypt", "stateless receive: State(Exhausted)",
             "not built: Init(ParameterOverwrite)", "not built: Init(ValidatePskPosition)", "not built: Init(ValidateKeyLengths)", "not built: Prereq(LocalPrivateKey)",
-            "not built: Prereq(RemotePublicKey)", "not built: Init(GetDhImpl)", "not built: Init(GetHashImpl)", "not built: Init(GetCipherImpl)", "not built: Init(GetRngImpl)"] {
+            "not built: Prereq(RemotePublicKey)", "not built: Init(GetDhImpl)", "not built: Init(GetHashImpl)", "not built: Init(GetCipherImpl)", "not built: Init(GetRngImpl)",
+            "F1: upstream encrypted for a message it then refused", "F1: upstream used a key and nonce twice"] {
             assert!(stats.contains_key(k), "no run came to: {k}");
         }
     }

@@ -12,5 +12,5 @@
   same key octets follows only with two assumptions that the theorem does not make: HKDF and REKEY() give different keys for different derivations, and the
   application installs no key that the session derives ([spec.md](spec.md#assumptions-and-omissions)).
 - **Results and checks:** [verification-summary.md](verification-summary.md), [gate.md](gate.md).
-- **Findings:** [findings.md](findings.md). The port carries one fix, F1 (undisclosed).
+- **Findings:** [findings.md](findings.md). The port carries one fix, F1.
 - **Coupling, error paths, differences from upstream:** [coupling.md](coupling.md), [recovery-paths.md](recovery-paths.md), [port-audit.md](port-audit.md).

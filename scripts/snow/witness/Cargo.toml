@@ -1,0 +1,12 @@
+[package]
+name = "snow-static-key-retry"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+release = { package = "snow", version = "=0.10.3" }
+older = { package = "snow", version = "=0.9.7" }
+main = { package = "snow", git = "https://github.com/mcginty/snow", rev = "b202ffcf26c9b8c64fd67f75a8897f4b29af365a" }
+
+[workspace]

@@ -32,7 +32,7 @@ function, with a proof in between, is `X`.
 
 | Fix | |
 |---|---|
-| F1 | undisclosed ([findings](findings.md)) |
+| F1 | `check_rest`: what can still go wrong with a message is found out before the static key in it is encrypted ([findings](findings.md)) |
 
 ## Changed items and items of the port alone
 
@@ -54,7 +54,7 @@ function, with a proof in between, is `X`.
 | `handshakestate.rs: HandshakeState::read_s` | T4, T5, T7 | The arm of "s" in `_read_message`. |
 | `handshakestate.rs: HandshakeState::write_e` | T1, T4, T5, T7 | The arm of "e" in `_write_message`. |
 | `handshakestate.rs: HandshakeState::write_payload` | T1, T7 | What follows the loop in `_write_message`. |
-| `handshakestate.rs: HandshakeState::write_s` | F1, T1, T5, T7 | The arm of "s" in `_write_message`, with F1. |
+| `handshakestate.rs: HandshakeState::write_s` | F1, T1, T5, T7 | The arm of "s" in `_write_message`, with the call of `check_rest`. |
 | `journal.rs` | T1 | The port's own: the ghost journal, and the wrappers `encrypt`, `rekey` and `draw`. |
 | `params/patterns.rs: HandshakePattern` | T3 | |
 | `params/patterns.rs: HandshakeChoice::is_psk` | T2 | |
