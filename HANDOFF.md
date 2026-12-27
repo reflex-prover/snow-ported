@@ -71,7 +71,7 @@ such function, and no definition, contract or proof changed. What closed it has 
 ## Findings
 
 - F1: a message that fails after its static key was encrypted uses that key and nonce again when it is written once more. The text is the same both times, and we know of no way to use it. It is in
-  0.10.3, the newest release, and has not been reported to snow ([findings](docs/ghost-log/snow/findings.md)).
+  0.10.3, the newest release, and was reported to snow as [#230](https://github.com/mcginty/snow/issues/230) ([findings](docs/ghost-log/snow/findings.md)).
 - GHSA-hxgq-9wwm-g797 and GHSA-7g9j-g5jg-3vv3 are public and fixed in upstream before the pin. Putting them back is rejected ([findings](docs/ghost-log/snow/findings.md)).
 
 ## Decisions a reviewer may want to change

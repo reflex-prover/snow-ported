@@ -10,7 +10,8 @@ Pin: 0d4eb159. Main: b202ffc (2026-12-25).
 `scripts/snow/recovery.sh` shows both on unmodified upstream ([recovery.log](evidence/recovery.log)). F1 is also in the releases 0.10.3, the newest, and 0.9.7:
 [witness](../../../scripts/snow/witness/) uses only snow's public API, and [output.txt](../../../scripts/snow/witness/output.txt) is what it printed.
 
-**F1 has not been reported to snow.** We treat it as an ordinary bug, because we know of no way to use it.
+F1 was reported to snow on 2026-12-27 as [#230](https://github.com/mcginty/snow/issues/230), with a test and a patch. We treat it as an ordinary bug, because we know of no way to use it. It is what the fix of
+[GHSA-hxgq-9wwm-g797](#ghsa-hxgq-9wwm-g797) left.
 
 ## F1: the static key is encrypted a second time under the same key and nonce
 
