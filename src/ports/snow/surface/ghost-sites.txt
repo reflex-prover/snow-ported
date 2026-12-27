@@ -1,0 +1,2 @@
+      2 src/ports/snow/journal.rs:GHist::new
+      1 src/ports/snow/journal.rs:GLog::<P>::new

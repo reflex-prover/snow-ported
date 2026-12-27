@@ -1,0 +1,105 @@
+tree 94bd1959d1f4b79f29e06642072476e792b0d2b0
+Verus
+  Version: 0.2026.12.20.7c69201
+  Profile: release
+  Platform: linux_x86_64
+  Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+
+reflex 39609c76bc251fdcc62a11132c87980fc9d476d7
+case 94bd1959d1f4b79f29e06642072476e792b0d2b0
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+    |
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
+    |
+503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
+
+note: Verus printed one or more automatically chosen quantifier triggers
+      because it had low confidence in the chosen triggers.
+      To suppress these messages, do one of the following:
+        (1) manually annotate a single desired trigger using `#[trigger]`
+            (example: `forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)`),
+        (2) manually annotate multiple desired triggers using `#![trigger ...]`
+            (example: `forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)`),
+        (3) accept the automatically chosen trigger using `#![auto]`
+            (example: `forall|i: int, j: int| #![auto] f(i) && g(i) && h(j)`)
+        (4) use the `--triggers-mode silent` command-line option to suppress all printing of triggers.
+      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
+      the theorem prover instantiates a quantifier whenever some expression matches the
+      pattern specified by one of the quantifier's triggers.)
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+verification results:: 684 verified, 0 errors
+surface: 163 functions, 56 exported, 27 of the host, 163 of the claim, 45 called outside, 74 types and constants, 26 uses of memory: ok
+2261 functions
+## snow: 18 steps (vocabulary: inv `::stands$`, growth ['did', 'installs'], send ['sent_gains'], recv ['recvd_gains'])
+
+| step | inv | growth | send | recv | where |
+|---|---|---|---|---|---|
+| `read_message` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/handshakestate.rs:1555` |
+| `set_psk` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/handshakestate.rs:1706` |
+| `write_message` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/handshakestate.rs:1177` |
+| `rekey_incoming` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/stateless_transportstate.rs:262` |
+| `rekey_initiator_manually` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/stateless_transportstate.rs:305` |
+| `rekey_manually` | `stands` | `installs` | `sent_gains` | `recvd_gains` | `src/ports/snow/stateless_transportstate.rs:279` |
+| `rekey_outgoing` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/stateless_transportstate.rs:242` |
+| `rekey_responder_manually` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/stateless_transportstate.rs:314` |
+| `read_message` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:174` |
+| `read_message_with_additional_data` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:203` |
+| `rekey_incoming` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:264` |
+| `rekey_initiator_manually` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:307` |
+| `rekey_manually` | `stands` | `installs` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:281` |
+| `rekey_outgoing` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:244` |
+| `rekey_responder_manually` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:316` |
+| `set_receiving_nonce` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:325` |
+| `write_message` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:104` |
+| `write_message_with_additional_data` | `stands` | `did` | `sent_gains` | `recvd_gains` | `src/ports/snow/transportstate.rs:127` |
+
+I/O-like definitions the postconditions reach: after_receive, after_rekey_receiving, after_rekey_sending, after_send, dh_output, io_ok, left_of_received, no_receive, no_send, outputs, present, receive_due, received_text, receiving, recvd_gains, sending, sends_between, sent_gains, with_receiving, with_sending
+
+step contracts: no new gap (0 listed)
+audit surface matches the index (417 items, 2 roots, 52 entry points, 57 host-trait methods)
+snow: StateMatch format ok (15 fields: 1 code, 14 replay, 0 mixed)
+| `State` field | Source | View reads | Tie | Clauses, when, relation |
+|---|---|---|---|---|
+| `phase` | code | `phase_held(self.session)` | | |
+| `pos` | replay | `self.s().pos` | `state_match` | `pos`: when: in the handshake; relation: `pattern_position`; `my_turn` is its parity. |
+| `trail` | replay | `self.s().trail` | `state_match` | `trail`: when: always; relation: the tokens of the messages before `pos` (`in_order`); the code does not keep them. |
+| `hashed` | replay | `self.s().hashed` | `state_match` | `hashed`: when: in the handshake; relation: `h` is the digest of these data. |
+| `mixed` | replay | `self.s().mixed` | `state_match` | `mixed`: when: always; relation: `ck` and the cipher's keys are derived from these inputs. |
+| `n` | replay | `self.s().n` | `state_match` | `n`: when: in the handshake; relation: the nonce of the symmetric state's cipher. |
+| `e` | replay | `self.s().e` | `state_match` | `e`: when: in the handshake; relation: the pair in `e`, which is on. A pair that is on and not in the model is of a message that failed. |
+| `rs` | replay | `self.s().rs` | `state_match` | `rs`: when: always; relation: the first octets of the buffer `rs`, on when known. |
+| `re` | replay | `self.s().re` | `state_match` | `re`: when: in the handshake; relation: as `rs`. |
+| `psks` | replay | `self.s().psks` | `state_match` | `psks`: when: in the handshake; relation: the array `psks`. |
+| `channels` | replay | `self.s().channels` | `state_match` | `channels`: when: the handshake is over; relation: the keys and nonces of the two cipher states. |
+| `sealed` | replay | `self.s().sealed` | `state_match` | `sealed`: when: always; relation: every use of the cipher; the host's ledger has these and no others. |
+| `installed` | replay | `self.s().installed` | `state_match` | `installed`: when: after the handshake; relation: the keys given to the manual rekey functions; the code does not keep them. |
+| `given` | replay | `self.s().given` | `state_match` | `given`: when: stateless; relation: the nonces given with messages to send; the code does not keep them. |
+| `careless` | replay | `self.s().careless` | `state_match` | `careless`: when: after the handshake; relation: one of these was given twice. |
+trusted manifest ok: 0 trusted items in 0 lines, all listed with a reason
+trusted manifest ok: 0 trusted items in 0 lines, all listed with a reason
+ghost fields: 4 in 1 cases, every one with a kind
+io boundary: 2 record fields, 3 extensions, 2 fresh records, 12 calls of listed crossings, 0 raw hand-overs, 0 row-tagged readings over 1 case(s) (snow); not yet on IoRec: none; no violation
+noise patterns: 38, as the specification prints them
+exit=0 wall=122s

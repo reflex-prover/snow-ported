@@ -1,0 +1,28 @@
+# What memory the port uses, by scripts/snow/surface.py: every array with a length in its text, and every function that calls one which takes
+# memory from the heap (or copies a value that may). The lengths are constants of types.txt. Only what builds a session uses the heap.
+array [0; CIPHERKEYLEN + TAGLEN]
+array [0; CIPHERKEYLEN]
+array [0_u8; 0]
+array [0_u8; CIPHERKEYLEN]
+array [0_u8; MAXDHLEN]
+array [0_u8; MAXHASHLEN + 1]
+array [0_u8; MAXHASHLEN]
+array [0_u8; PSKLEN]
+array [0x36_u8; MAXBLOCKLEN]
+array [0x5c_u8; MAXBLOCKLEN]
+array [None::<[u8; PSKLEN]>; 10]
+array [None; 10]
+array [Option<&'builder [u8; 32]>; MAX_PSKS]
+array [Option<[u8; PSKLEN]>; 10]
+array [u8; 32]
+array [u8; CIPHERKEYLEN]
+array [u8; MAXDHLEN]
+array [u8; MAXHASHLEN]
+array [u8; PSKLEN]
+heap params/patterns.rs HandshakeTokens::try_from: alloc::boxed::box_assume_init_into_vec_unsafe
+heap params/patterns.rs HandshakeTokens::try_from: alloc::boxed::impl&%0::new_uninit
+heap params/patterns.rs HandshakeTokens::try_from: alloc::intrinsics::write_box_via_move
+heap params/patterns.rs apply_psk_modifier: alloc::vec::impl&%1::insert
+heap params/patterns.rs apply_psk_modifier: alloc::vec::impl&%44::push
+heap utils.rs derived for Toggle::clone: core::clone::Clone::clone
+heap utils.rs derived for Toggle::clone: core::clone::impls::impl&%42::clone

@@ -1,0 +1,5 @@
+# snow reference checkout (scripts/fetch_snow.sh)
+third_party/snow/
+# cargo output of the differential test and the recovery witnesses
+scripts/snow/target/
+__pycache__/

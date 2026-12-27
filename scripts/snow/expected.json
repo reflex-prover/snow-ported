@@ -1,0 +1,3051 @@
+{
+ "an encryption is made with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "let r = cipher.encrypt(nonce, authtext, plaintext, out, Tracked(&mut j.ledger));"
+   ],
+   [
+    "ports/snow/journal.rs",
+    "proof { j.is_made(at, x); }"
+   ]
+  ]
+ },
+ "another encryption is recorded than the one that is made": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "out@.take(r as int) == (cipher.fns().encrypt)(cipher.key(), nonce as nat, authtext@, plaintext@),"
+   ],
+   [
+    "ports/snow/journal.rs",
+    "proof { j.is_made(at, x); }"
+   ]
+  ]
+ },
+ "an encryption is recorded that the call does not make": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "assert(all[n] == made.push(x)[n]);"
+   ],
+   [
+    "ports/snow/journal.rs",
+    "assert(perm.sends[n] == m);"
+   ]
+  ]
+ },
+ "a call is certified that the model does not allow": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "self.log.open_with(x, perm, w);"
+   ]
+  ]
+ },
+ "the answer is recorded while an encryption of the call is still owed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "assert(seals_of(self.setup(), self.state(), e) =~= seq![]);"
+   ]
+  ]
+ },
+ "an answer crosses with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "assert(self.output@ =~= self.sent@);"
+   ]
+  ]
+ },
+ "a call arrives with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "assert(self.input@ =~= self.received@);"
+   ]
+  ]
+ },
+ "a key pair is drawn and thrown away, with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "assert(j.ledger@ =~= deeds(c, j.log@) + drawn(c, d));"
+   ]
+  ]
+ },
+ "a rekeying is not recorded as an encryption": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "cipher.rekey(Tracked(&mut j.ledger));"
+   ],
+   [
+    "ports/snow/journal.rs",
+    "proof { j.is_made(at, rekey_seal(k)); }"
+   ]
+  ]
+ },
+ "[GHSA-hxgq-9wwm-g797] upstream's code of 0.10.0: the cipher is not restored after an error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "ensures self.stands(c, s), self.as_was(at), self.hasher == old(self).hasher, !keyed(s) ==> self.cipherstate == old(self).cipherstate,"
+   ]
+  ]
+ },
+ "the cipher is restored with its count at zero": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "ensures self.stands(c, s), self.as_was(at), self.hasher == old(self).hasher, !keyed(s) ==> self.cipherstate == old(self).cipherstate,"
+   ]
+  ]
+ },
+ "the count of messages is not advanced after an encryption": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/cipherstate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the reserved nonce is used for a message": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/cipherstate.rs",
+    "ensures match r { Ok(_) => current < maxnonce(), Err(e) => e == Error::State(StateProblem::Exhausted) && current == maxnonce() },"
+   ]
+  ]
+ },
+ "the reserved nonce is used for a message of the stateless mode": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/cipherstate.rs",
+    "Ok(journal::encrypt(&self.cipher, nonce, authtext, plaintext, out, Tracked(j), Ghost(at), Ghost(x))) // [port, T1]"
+   ],
+   [
+    "ports/snow/cipherstate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "an encryption uses the nonce before its own": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/cipherstate.rs",
+    "let len = journal::encrypt(&self.cipher, if self.n > 0 { self.n - 1 } else { 0 }, authtext, plaintext, out, Tracked(j), Ghost(at), Ghost(x)); // [port, T1]"
+   ],
+   [
+    "ports/snow/cipherstate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "both directions get the same key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "assert(cipher_keys.1@ =~= as_key(out.1));"
+   ]
+  ]
+ },
+ "a new handshake key goes on with the old count": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "ensures self.stands(c, session::mix_key(s, data@)), spent(self.hasher.data(), last_mixed(c, session::mix_key(s, data@))),"
+   ]
+  ]
+ },
+ "a responder sends with the initiator's key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "let r = cipher.encrypt_ad(authtext, plaintext, message, Tracked(j), Ghost(send_place(j0, None, authtext@, plaintext@, message@.len())), Ghost(sending(c, s).key)); // [port, T1]"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "proof { if cipher.n < maxnonce() { send_begins(j, None, authtext@, plaintext@, message@.len()); } }"
+   ]
+  ]
+ },
+ "a responder sends with the initiator's key in the stateless mode": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "let r = cipher.encrypt_ad(nonce, authtext, plaintext, message, Tracked(j), Ghost(send_place(j0, Some(nonce as nat), authtext@, plaintext@, message@.len())), Ghost(sending(c, s).key)); // [port, T1]"
+   ]
+  ]
+ },
+ "the nonce for receiving is set on the direction for sending": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "ensures self.stands(j.setup(), j.state()), self.same_session(*old(self)), j.did(*old(j), call(Call::SetReceivingNonce(nonce as nat), Answer::Done)),"
+   ]
+  ]
+ },
+ "rekeying uses a nonce of the messages": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/types.rs",
+    "assert(key@ =~= as_key(sealed));"
+   ],
+   [
+    "ports/snow/types.rs",
+    "ledger@ == old(ledger)@.push(Deed::Encrypt(Use { key: old(self).key(), nonce: maxnonce(), ad: Seq::empty(), plain: zeros(keylen()) })),"
+   ]
+  ]
+ },
+ "rekeying leaves the old key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/types.rs",
+    "self.fns() == old(self).fns(), self.ledger() == old(self).ledger(), self.key() == crypto::rekey(self.fns(), old(self).key()),"
+   ]
+  ]
+ },
+ "rekeying for sending changes the direction for receiving": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "ensures self.stands(j.setup(), j.state()), self.same_session(*old(self)), j.did(*old(j), rekey_call(true)),"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "self.cipherstates.rekey_initiator(Tracked(j), Ghost(at), Ghost(k));"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "self.cipherstates.rekey_responder(Tracked(j), Ghost(at), Ghost(k));"
+   ]
+  ]
+ },
+ "a key given for one direction is installed in the other": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "ensures self.stands(j.setup(), j.state()), self.same_session(*old(self)), j.did(*old(j), install(Way::ToInitiator, key@)),"
+   ]
+  ]
+ },
+ "a message does not count as sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.write_done(y0, j, j0, payload@, message@, res); self.still_settled(y0, *old(self), c, s, j.state()); }"
+   ]
+  ]
+ },
+ "a message received counts twice": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.read_done(y0, j, message@, payload@, res); self.still_settled(y0, *old(self), c, s, j.state()); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.pattern_position += 2;"
+   ]
+  ]
+ },
+ "a party may send again after it sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.write_done(y0, j, j0, payload@, message@, res); self.still_settled(y0, *old(self), c, s, j.state()); }"
+   ]
+  ]
+ },
+ "a message is written out of turn": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "m.opened();"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { m.not_now(Refusal::HandshakeAlreadyFinished); self.fails(*self, *j, m, Draw::Not, Error::State(StateProblem::HandshakeAlreadyFinished)); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.write_payload(payload, message, byte_index, Tracked(j), Ghost(*old(self)), Ghost(m), Ghost(d), Ghost(begun)) // [port, T7]"
+   ]
+  ]
+ },
+ "a message is read out of turn": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { m.opened(); self.opens(c, s0, s0, ts); }"
+   ]
+  ]
+ },
+ "the first token of a message is left out when it is written": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "i <= ts.len(), message@.len() == m.room, byte_index <= m.room, j.setup() == c,"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.mid(c, m.at(i as int, d).s), self.kept(*old(self), s0), self.same_others(*old(self), d), self.busy(*old(self), c, m.at(i as int, d).s, last_of(ts, i as int)),"
+   ]
+  ]
+ },
+ "the first token of a message is left out when it is read": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "i <= ts.len(), self.mid(c, m.at(i as int).s), self.kept(*old(self), s0), self.same_own(*old(self)), m.stage(i as int), ptr@ == m.at(i as int).text,"
+   ]
+  ]
+ },
+ "the keys are split one message early by the writer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "if self.pattern_position + 1 >= self.message_patterns.len() - 1 {"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { assert(self.has_sealed(c, x, s0.pos + 1 == c.pattern.messages.len())); }"
+   ]
+  ]
+ },
+ "the keys are split one message early by the reader": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.reads(*old(self), y2, m, payload@, payload_len); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.settles(y0, *old(self), c, s0, w.s, last_of(ts, ts.len() as int), x, after_read(c, s0, message@)); }"
+   ]
+  ]
+ },
+ "the keys are never split by the reader": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.reads(*old(self), y2, m, payload@, payload_len); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.settles(y0, *old(self), c, s0, w.s, last_of(ts, ts.len() as int), x, after_read(c, s0, message@)); }"
+   ]
+  ]
+ },
+ "the transport phase begins before the handshake is over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "plain(j, call(Call::IntoTransport, Answer::Done));"
+   ]
+  ]
+ },
+ "the stateless phase begins before the handshake is over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "plain(j, call(Call::IntoStateless, Answer::Done));"
+   ]
+  ]
+ },
+ "es and se change places": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "ss is not mixed into the key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "an ephemeral key that is sent is not hashed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.busied(y0, at, c, w.s, m.at(i + 1, d2).s, last_of(m.ts(), i), noise::Token::E); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.symmetricstate.hashed(y0.symmetricstate, c, n1, pubkey@);"
+   ]
+  ]
+ },
+ "an ephemeral key that is sent is not mixed into the key of a PSK handshake": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.busied(y0, at, c, w.s, m.at(i + 1, d2).s, last_of(m.ts(), i), noise::Token::E); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.others_stay(y0, at, d, d2); self.moved(y0, at, c, s0, w.s, m.at(i + 1, d2).s); }"
+   ]
+  ]
+ },
+ "an ephemeral key that is received is not mixed into the key of a PSK handshake": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.busied(y0, at, c, w.s, m.at(i + 1).s, last_of(m.ts(), i), noise::Token::E); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.learned(y0, at, c, s0, w.s, m.at(i + 1).s); }"
+   ]
+  ]
+ },
+ "the ephemeral key of an earlier attempt is sent again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "message[byte_index..byte_index + pubkey.len()].copy_from_slice(pubkey);"
+   ]
+  ]
+ },
+ "a failed draw is taken for a key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "message[byte_index..byte_index + pubkey.len()].copy_from_slice(pubkey);"
+   ]
+  ]
+ },
+ "the pre-shared key of another place is mixed in": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.busied(y0, *old(self), c, w.s, m.at(i + 1, d).s, last_of(ts, i as int), ts[i as int]); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.moved(y0, *old(self), c, s0, w.s, m.at(i + 1, d).s); }"
+   ]
+  ]
+ },
+ "a static key received is not remembered": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "self.learned(y0, at, c, s0, w.s, n);"
+   ]
+  ]
+ },
+ "a static key that does not authenticate is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "assert(self.rs.inner@.take(pub_len as int) =~= n.rs.unwrap());"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.symmetricstate.same(c, decrypt_and_hash(n0, data@), n);"
+   ]
+  ]
+ },
+ "a payload that does not authenticate is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.learned(y0, *old(self), c, s0, w.s, x); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.symmetricstate.shows(c, x); }"
+   ]
+  ]
+ },
+ "the length of the payload read counts the authentication data": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.reads(*old(self), y2, m, payload@, payload_len); }"
+   ]
+  ]
+ },
+ "the prologue is not hashed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { symmetricstate.hashed(y0, c, s0, prologue@); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "spent(symmetricstate.hasher.data(), last_hashed(c, if i == 0 { s1 } else { s2 })), i > 0 ==> c.rs is Some,"
+   ]
+  ]
+ },
+ "the responder's key of a pre-message is not hashed by the initiator": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "spent(symmetricstate.hasher.data(), last_hashed(c, if i == 0 { s2 } else { s3 })), i > 0 ==> c.rs is Some,"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "symmetricstate.stands(c, if i == 0 { s2 } else { s3 }), symmetricstate.cipherstate == cipherstate,"
+   ]
+  ]
+ },
+ "a name longer than a hash is cut instead of hashed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "proof { assert(self.inner.h@.take(c.suite.hash.hashlen as int) =~= padded(c.name, c.suite.hash.hashlen)); }"
+   ]
+  ]
+ },
+ "the ciphertext is not hashed, but the text": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "({"
+   ]
+  ]
+ },
+ "a static key goes out in clear although there is a key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "({"
+   ]
+  ]
+ },
+ "the third key of a pre-shared key's derivation is not used": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "proof { assert(cipher_key@ =~= as_key(out.2)); }"
+   ]
+  ]
+ },
+ "the pattern XX has another order in its last message": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/params/patterns.rs",
+    "assert(messages(patterns.2@) =~~= base(p).messages);"
+   ]
+  ]
+ },
+ "a pre-shared key is placed one message late": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/params/patterns.rs",
+    "assert(messages(patterns.2@) =~~= with_psk(h, n as nat).unwrap().messages);"
+   ],
+   [
+    "ports/snow/params/patterns.rs",
+    "ensures match r {"
+   ]
+  ]
+ },
+ "the fallback modifier is taken and has no effect": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/params/patterns.rs",
+    "modified(p, mods.take(i as int)) matches Some(h) && written_out(patterns, h), problem(p, mods.take(i as int)) is None,"
+   ]
+  ]
+ },
+ "the recipient of a one-way pattern sends": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { if cipher.n < maxnonce() { send_begins(j, None, authtext@, plaintext@, message@.len()); } }"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "proof { plain(j, call(sent, Answer::Refused(Refusal::Input))); }"
+   ]
+  ]
+ },
+ "the recipient of a one-way pattern sends in the stateless mode": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { if nonce < maxnonce() { send_begins(j, Some(nonce as nat), authtext@, plaintext@, message@.len()); } }"
+   ],
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { plain(j, call(sent, Answer::Refused(Refusal::Input))); }"
+   ]
+  ]
+ },
+ "a message that was not written leaves its traces": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "r is Err ==> self.unchanged(*old(self), old(j).state()), self.unsplit_since(*old(self), old(j).setup(), old(j).state()),"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), message@.len() == old(message)@.len(),"
+   ]
+  ]
+ },
+ "a message that was not read leaves its traces": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "r is Err ==> self.unchanged(*old(self), old(j).state()), self.unsplit_since(*old(self), old(j).setup(), old(j).state()), self.same_own(*old(self)),"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), payload@.len() == old(payload)@.len(),"
+   ]
+  ]
+ },
+ "the other party's static key of a message that failed is kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(c, s), self.unchanged(at, s), self.e == old(self).e, self.rng == old(self).rng,"
+   ]
+  ]
+ },
+ "the other party's ephemeral key of a message that failed is kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(c, s), self.unchanged(at, s), self.e == old(self).e, self.rng == old(self).rng,"
+   ]
+  ]
+ },
+ "the hash and the chaining key of a message that failed are kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "ensures self.stands(c, s), self.as_was(at), self.hasher == old(self).hasher, !keyed(s) ==> self.cipherstate == old(self).cipherstate,"
+   ]
+  ]
+ },
+ "a message that failed counts as received": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "self.pattern_position += 1;"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.restore(checkpoint, Ghost(*old(self)), Ghost(c), Ghost(s));"
+   ]
+  ]
+ },
+ "a message that failed gives the turn away": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "r is Err ==> self.unchanged(*old(self), old(j).state()), self.unsplit_since(*old(self), old(j).setup(), old(j).state()), self.same_own(*old(self)),"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), payload@.len() == old(payload)@.len(),"
+   ]
+  ]
+ },
+ "a pre-shared key of the wrong length removes the one that is there": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "*self == (HandshakeState { psks: self.psks, ..*old(self) }), r is Err ==> *self == *old(self),"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), j.last().call == (Call::SetPsk { at: location as nat, psk: key@ }),"
+   ]
+  ]
+ },
+ "[GHSA-7g9j-g5jg-3vv3] a transport message that does not authenticate uses up a nonce": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/cipherstate.rs",
+    "({"
+   ]
+  ]
+ },
+ "a message that finds no room uses up a nonce": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/cipherstate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "one error is given for another": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a message longer than 65535 octets is written": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { m.payload_begins(j, d, t0, begun); }"
+   ]
+  ]
+ },
+ "a message longer than 65535 octets is read": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { m.opened(); self.opens(c, s0, s0, ts); }"
+   ]
+  ]
+ },
+ "a transport message longer than 65535 octets is sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "if r is Ok { send_ends(j, j0, None, authtext@, plaintext@, message@.len()); }"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "proof { if cipher.n < maxnonce() { send_begins(j, None, authtext@, plaintext@, message@.len()); } }"
+   ]
+  ]
+ },
+ "a transport message longer than 65535 octets is received": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "if r is Ok { plain(j, call(got, Answer::Octets(payload@.take(r->Ok_0 as int)))); }"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "left_by_read(r, plaintext@, payload@, old(payload)@, left_of_received(old(j).setup(), old(j).state(), None, authtext@, plaintext@, old(payload)@),"
+   ]
+  ]
+ },
+ "a second prologue replaces the first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/builder.rs",
+    "ensures match r { Ok(x) => self.plog is None && x == (Builder { plog: Some(key), ..self }), Err(e) => self.plog is Some && e == Error::Init(InitStage::ParameterOverwrite) },"
+   ]
+  ]
+ },
+ "a pattern that needs a static key is started without one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/builder.rs",
+    "ensures self.built(initiator, *old(j), *j, r),"
+   ]
+  ]
+ },
+ "the other party's static key may have any length": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/builder.rs",
+    "rs_buf[..v.len()].copy_from_slice(v);"
+   ]
+  ]
+ },
+ "the initiator is built as a responder": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/builder.rs",
+    "ensures self.built(true, *old(j), *j, r),"
+   ],
+   [
+    "ports/snow/builder.rs",
+    "self.build(false, Tracked(j))"
+   ]
+  ]
+ },
+ "a DH function that only the second resolver has is not found": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/resolvers/mod.rs",
+    "r is Some == self.has_dh(*choice),"
+   ]
+  ]
+ },
+ "an operation is left out and called refused": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/drive.rs",
+    "proof { gained_one(*j, j0, j.last()); }"
+   ]
+  ]
+ },
+ "the additional data is left out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/drive.rs",
+    "ensures left(r.0, *j), gained(*j, *old(j), r.2@), op_did(Phase::Transport, op, r.2@, r.1),"
+   ]
+  ]
+ },
+ "the operations run in the reverse order": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/drive.rs",
+    "ops@.len() <= all.len(), forall|i: int| 0 <= i < ops@.len() ==> #[trigger] ops@[i] == all[all.len() - 1 - i],"
+   ]
+  ]
+ },
+ "the last operation is left out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/drive.rs",
+    "runs(p.journal@.setup(), r.2@, r.3@, ops@, r.1@, ops@.len() as int),"
+   ]
+  ]
+ },
+ "the state is not looked at after an operation, but before it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/drive.rs",
+    "runs_on(c, es, cut, all, list@, n, more@, Told { reply, seen });"
+   ]
+  ]
+ },
+ "what was read is given without its length": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/drive.rs",
+    "proof { assert(b@ =~= buffer@.take(n as int)); }"
+   ]
+  ]
+ },
+ "the model lets a count stand still": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Noise/safety.rs",
+    "assert forall|i: int| 0 <= i < t.sealed.len() implies transport_seal_ok(c, t, #[trigger] t.sealed[i]) by {"
+   ]
+  ]
+ },
+ "the model lets the reserved nonce be used": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Noise/safety.rs",
+    "sent_holds(c, s, nonce, ad, payload);"
+   ]
+  ]
+ },
+ "the model splits the keys after every message": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Noise/safety.rs",
+    "ensures holds(c, message_done(c, a)),"
+   ]
+  ]
+ },
+ "the model gives both directions one key": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Noise/safety.rs",
+    "ensures holds(c, t),"
+   ]
+  ]
+ },
+ "the claim says nothing of clause 1": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "clauses(c, s) == (in_order(c, s) && (s.careless || no_reuse(s)) && (s.phase is Stateless || counted_apart(s)) && reserved_kept(s)),"
+   ]
+  ]
+ },
+ "the claim says nothing of clause 2": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "clauses(c, s) == (in_order(c, s) && (s.careless || no_reuse(s)) && (s.phase is Stateless || counted_apart(s)) && reserved_kept(s)),"
+   ]
+  ]
+ },
+ "the claim says nothing of clause 3": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "op_at(c, es, cut, ops, t, k) == ({"
+   ]
+  ]
+ },
+ "the claim says nothing of the encryptions that went out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "safe(j) == ({"
+   ]
+  ]
+ },
+ "the claim is about sessions with no encryption": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "ensures told(resolver, params, choices@, initiator, ops@, r.0@, r.1), r.1 is Ran ==> safe(r.0@),"
+   ]
+  ]
+ },
+ "the theorem asks that nothing is encrypted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "theorem_exec_snow(resolver, params, choices, initiator, ops, Tracked(ledger))"
+   ]
+  ]
+ },
+ "the reply is not tied to the answer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "!replies(Reply::NoSuchCall, a), replies(Reply::Done, a) == (a is Done), replies(Reply::Octets(b), a) == (a == Answer::Octets(b@)),"
+   ]
+  ]
+ },
+ "the application may be told a wrong handshake hash": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "shows(c, s, Seen::Handshake { initiator: i, my_turn: m, finished: f, encrypted: x, remote_static: None, hash: h }) == (s.phase is Handshake"
+   ],
+   [
+    "ports/snow/published.rs",
+    "shows(c, s, Seen::Handshake { initiator: i, my_turn: m, finished: f, encrypted: x, remote_static: Some(k), hash: h }) == (s.phase is Handshake"
+   ]
+  ]
+ },
+ "a message that was refused may change the state": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "r is Err ==> j.state() == old(j).state() && left_alone(*h, *old(h), old(j).state()),"
+   ]
+  ]
+ },
+ "the contract of a message lets the pre-shared keys change": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, read_only(*h, *old(h)),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, wrote_only(*h, *old(h), j.last().draw),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "r is Err ==> j.state() == old(j).state() && left_alone(*h, *old(h), old(j).state()),"
+   ]
+  ]
+ },
+ "a use of the cipher may be written in any ledger": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/hosts.rs",
+    "proof { ledger.add(self.licence.borrow(), Deed::Encrypt(Use { key: self.key@, nonce: nonce as nat, ad: authtext@, plain: plaintext@ })); }"
+   ],
+   [
+    "ports/snow/hosts.rs",
+    "self.0.encrypt(nonce, authtext, plaintext, out, Tracked(ledger))"
+   ]
+  ]
+ },
+ "a cipher may be used without a trace": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/hosts.rs",
+    "wrote(*ledger, *old(ledger), Deed::Encrypt(Use { key: self.holds(), nonce: nonce as nat, ad: authtext@, plain: plaintext@ })),"
+   ]
+  ]
+ },
+ "the claim says nothing of the host's ledger": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "safe(j) == ({"
+   ]
+  ]
+ },
+ "[review 1] the generator failed, and a key of zeros is recorded as drawn": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "assert(j.ledger@ =~= deeds(c, j.log@) + drawn(c, d));"
+   ]
+  ]
+ },
+ "[review 1] the resolver's generator is asked for and not used": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/builder.rs",
+    "ensures self.built(initiator, *old(j), *j, r),"
+   ],
+   [
+    "ports/snow/types.rs",
+    "ledger.id() == old(ledger).id(), ledger@ == old(ledger)@.push(Deed::Fill { by: self.source(), octets: if r is Ok { Some(dest@) } else { None } }),"
+   ]
+  ]
+ },
+ "[review 1] a message that was refused replaces the generator": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "r is Err ==> self.unchanged(*old(self), old(j).state()), self.unsplit_since(*old(self), old(j).setup(), old(j).state()),"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), message@.len() == old(message)@.len(),"
+   ],
+   [
+    "ports/snow/types.rs",
+    "ledger.id() == old(ledger).id(), ledger@ == old(ledger)@.push(Deed::Fill { by: self.source(), octets: if r is Ok { Some(dest@) } else { None } }),"
+   ]
+  ]
+ },
+ "[review 1] one encryption is recorded and two are made": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/journal.rs",
+    "proof { j.is_made(at, x); }"
+   ]
+  ]
+ },
+ "[review 1] the text is encrypted once more under its nonce, and recorded in another journal": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "r matches Ok(n) ==> rest_kept(message@, old(message)@, n as int), r is Err ==> message@ == old(message)@, self.counted(*old(self), r is Ok),"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "super::journal::encrypt(&cipher.cipher, cipher.n, &none, plaintext, out, Tracked(&mut own), Ghost(at), Ghost(x));"
+   ]
+  ]
+ },
+ "[review 1] a pattern is refused for another reason than the one that is given": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/params/patterns.rs",
+    "ensures match r {"
+   ]
+  ]
+ },
+ "[review 1] the generator is taken from the second resolver": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/resolvers/mod.rs",
+    "ensures r is Some == self.has_rng(), r matches Some(x) ==> x.source() == self.rng_source() && x.ledger() == self.ledger() && self.fresh_rng(x),"
+   ]
+  ]
+ },
+ "[review 1] NoiseParams::new drops the modifiers, and its contract does not say so": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "ensures r.name == name, r.base == base, r.handshake == handshake, r.dh == dh, r.cipher == cipher, r.hash == hash,"
+   ]
+  ]
+ },
+ "[review 1] the transport keys are there after every message, with its contracts changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { assert(self.has_sealed(c, x, s0.pos + 1 == c.pattern.messages.len())); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.writes(at, y0, y2, *j, m, d, message@, byte_index); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.wrote(j, m.j0, m.payload, message, len), self.unsplit_since(old, m.c(), m.s()), self.same_others(old, j.now().draw), j.now().draw == d,"
+   ]
+  ]
+ },
+ "[review 1] a payload in clear that does not fit is cut, with the contract changed": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "assert(self.rs.inner@.take(pub_len as int) =~= n.rs.unwrap());"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "left_by_read(r, message@, payload@, old(payload)@, left_of_message(j.setup(), j.state(), message@, old(payload)@), payload_due(j.setup(), j.state(), message@, old(payload)@)),"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.reads(*old(self), y2, m, payload@, payload_len); }"
+   ],
+   [
+    "ports/snow/symmetricstate.rs",
+    "rest_kept(out@, old(out)@, data@.len() as int), left_by_decrypt(r, out@, old(out)@, left_of_text(c, s, data@, old(out)@), keyed(s) && roomy(data@, old(out)@)),"
+   ]
+  ]
+ },
+ "[review 1] a pre-shared key that was not given is taken as zeros": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "forall|k: int| from <= k < i ==> lacking(c, s, #[trigger] ts[k]) is None,"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.busied(y0, *old(self), c, w.s, m.at(i + 1).s, last_of(ts, i as int), ts[i as int]); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.busied(y0, *old(self), c, w.s, m.at(i + 1, d).s, last_of(ts, i as int), ts[i as int]); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.learned(y0, *old(self), c, s0, w.s, m.at(i + 1).s); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.moved(y0, *old(self), c, s0, w.s, m.at(i + 1, d).s); }"
+   ]
+  ]
+ },
+ "[review 1] an empty transport message is taken as an empty payload": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(payload@.take(0) =~= Seq::empty()); plain(j, call(got, Answer::Octets(Seq::empty()))); }"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), payload@.len() == old(payload)@.len(),"
+   ]
+  ]
+ },
+ "[review 1] a key that the application installs starts at zero, with the view changed": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "s.channels is Some, has_channel(t.cipherstates.0, c, Some(s.channels.unwrap().0)), has_channel(t.cipherstates.1, c, Some(s.channels.unwrap().1)),"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "ensures forall|c: Setup, s: State| #[trigger] self.stands(c, s) ==> r == receiving(c, s).n,"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "ensures forall|c: Setup, s: State| #[trigger] self.stands(c, s) ==> r == sending(c, s).n,"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "if r is Ok { plain(j, call(got, Answer::Octets(payload@.take(r->Ok_0 as int)))); }"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "left_by_read(r, plaintext@, payload@, old(payload)@, left_of_received(old(j).setup(), old(j).state(), None, authtext@, plaintext@, old(payload)@),"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "let r = cipher.encrypt_ad(authtext, plaintext, message, Tracked(j), Ghost(send_place(j0, None, authtext@, plaintext@, message@.len())), Ghost(sending(c, s).key)); // [port, T1]"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "proof { if cipher.n < maxnonce() { send_begins(j, None, authtext@, plaintext@, message@.len()); } }"
+   ]
+  ]
+ },
+ "[review 1] a lower nonce for receiving is not set, and nobody is told": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "ensures self.stands(j.setup(), j.state()), self.same_session(*old(self)), j.did(*old(j), call(Call::SetReceivingNonce(nonce as nat), Answer::Done)),"
+   ]
+  ]
+ },
+ "[review 1] the ephemeral key is made from the number of the message": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "m.e_written(y1, *j, i, p, t0);"
+   ]
+  ]
+ },
+ "[review 1] a direction whose count is used up rekeys itself": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "let r = cipher.encrypt_ad(authtext, plaintext, message, Tracked(j), Ghost(send_place(j0, None, authtext@, plaintext@, message@.len())), Ghost(sending(c, s).key)); // [port, T1]"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "proof { if cipher.n < maxnonce() { send_begins(j, None, authtext@, plaintext@, message@.len()); } }"
+   ]
+  ]
+ },
+ "[review 1] a message that does not authenticate wipes the pre-shared keys, and `unchanged` does not say so": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(c, s), self.unchanged(at, s), self.e == old(self).e, self.rng == old(self).rng,"
+   ]
+  ]
+ },
+ "[review 2] the conversion to the stateless phase makes every session the initiator's, with its contract changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "[review 2] the builder tries out its ciphers with nonce 0": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/builder.rs",
+    "HandshakeState::new("
+   ],
+   [
+    "ports/snow/builder.rs",
+    "ensures self.built(initiator, *old(j), *j, r),"
+   ]
+  ]
+ },
+ "[review 2] a transport message is encrypted before the room for it is looked at, and does not count if there is none": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { if cipher.n < maxnonce() { send_begins(j, None, authtext@, plaintext@, message@.len()); } }"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "proof { plain(j, call(sent_call(authtext@, plaintext@, message@.len()), Answer::Refused(Refusal::Input))); }"
+   ]
+  ]
+ },
+ "[review 2] a new function of the host's cipher is given the nonce before the message is encrypted": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "types.rs Cipher::warm_up: not in surface/functions.txt"
+   ],
+   [
+    "surface.py",
+    "Cipher::warm_up: a function of the host that hosts.rs does not state"
+   ]
+  ]
+ },
+ "[review 2] the conversion to the transport phase does not ask whether the handshake is over, with its contract changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "match r {"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "proof { converted(*j, j0, Call::IntoTransport, as_done(r)); if r is Err { errors(r->Err_0); } }"
+   ]
+  ]
+ },
+ "[review 2] a new field has the transport keys after every message": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, read_only(*h, *old(h)),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, wrote_only(*h, *old(h), j.last().draw),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "r is Err ==> j.state() == old(j).state() && left_alone(*h, *old(h), old(j).state()),"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { assert(self.has_sealed(c, x, s0.pos + 1 == c.pattern.messages.len())); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.settles(y0, *old(self), c, s0, w.s, last_of(ts, ts.len() as int), x, after_read(c, s0, message@)); }"
+   ],
+   [
+    "ports/snow/published.rs",
+    "h.rng == i.rng && h.symmetricstate == i.symmetricstate && h.cipherstates == i.cipherstates && h.s == i.s && h.e == i.e && h.fixed_ephemeral == i.fixed_ephemeral"
+   ]
+  ]
+ },
+ "[review 2] a psk with no message to go with goes with the last one, with the view changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "modified(p, m) matches Some(h) ==> problem(p, m.push(HandshakeModifier::Psk(n))) == (if with_psk(h, n as nat) is None { Some(PatternProblem::InvalidPsk) } else { None }),"
+   ],
+   [
+    "ports/snow/published.rs",
+    "modified(p, m.push(HandshakeModifier::Psk(n))) == (match modified(p, m) { Some(h) => with_psk(h, n as nat), None => None }),"
+   ]
+  ]
+ },
+ "[review 2] a new modifier has no effect, with the view changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "ensures modified(p, m) is None,"
+   ],
+   [
+    "ports/snow/published.rs",
+    "x is Psk || x is Fallback, modified(p, m.push(x)) is Some ==> x is Psk && modified(p, m) is Some, m.len() > 0 && !(m[0] is Psk) ==> modified(p, m) is None,"
+   ]
+  ]
+ },
+ "[review 2] a new field keeps every message that was refused, with the contract changed": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, read_only(*h, *old(h)),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, wrote_only(*h, *old(h), j.last().draw),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "r is Err ==> j.state() == old(j).state() && left_alone(*h, *old(h), old(j).state()),"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "r is Ok ==> self.settled(*old(self), j.setup(), old(j).state(), j.state()), r is Err ==> self.stopped_reading(*old(self), j.setup(), old(j).state(), message@),"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), payload@.len() == old(payload)@.len(),"
+   ],
+   [
+    "ports/snow/published.rs",
+    "h.rng == i.rng && h.symmetricstate == i.symmetricstate && h.cipherstates == i.cipherstates && h.s == i.s && h.e == i.e && h.fixed_ephemeral == i.fixed_ephemeral"
+   ]
+  ]
+ },
+ "[review 2] a message that is too short is waited for, for ever": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "ports/snow/handshakestate.rs: read_e: Verus is told not to ask that it ends (exec_allows_no_decreases_clause)"
+   ],
+   [
+    "surface.py",
+    "ports/snow/handshakestate.rs: the attribute `verifier::exec_allows_no_decreases_clause`"
+   ]
+  ]
+ },
+ "[review 2] the generator is asked for a random delay after a refusal": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "j.whole(Event { draw: d, ..ev });"
+   ]
+  ]
+ },
+ "[review 2] after three messages that do not authenticate nothing is read any more": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "t.cipherstates == u.cipherstates && t.pattern == u.pattern && t.pub_len == u.pub_len && t.rs == u.rs && t.initiator == u.initiator ==> t == u,"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "proof { reveal(suite_ok); plain(j, call(got, Answer::Refused(Refusal::Decrypt))); }"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "self.counted(*old(self), r is Ok),"
+   ]
+  ]
+ },
+ "[review 2] 16 octets behind a payload in clear are set to zero": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "left_by_read(r, message@, payload@, old(payload)@, left_of_message(old(j).setup(), old(j).state(), message@, old(payload)@),"
+   ]
+  ]
+ },
+ "[review 2] a DH() that fails is said to be a missing key": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "assert(lacking(c, s, ts[i as int]) == refusal(err));"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.fails(*old(self), *j, m, d, err); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.misses(*old(self), m, err); }"
+   ]
+  ]
+ },
+ "[review 2] an empty transport message is said to close the session, with a new error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "refusal(e) is Some && refusal(e) == refusal(f) ==> e == f,"
+   ],
+   [
+    "ports/snow/published.rs",
+    "s is MissingKeyMaterial || s is MissingPsk || s is NotTurnToWrite || s is NotTurnToRead || s is HandshakeNotFinished || s is HandshakeAlreadyFinished"
+   ]
+  ]
+ },
+ "[review 2] additional data beyond 65535 octets is dropped, with the contracts changed": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "one_call(*j, *old(j), Call::Receive { nonce: None, ad: authtext@, message: message@, room: old(payload)@.len() }, as_answer(r, payload@)),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "one_call(*j, *old(j), Call::Send { nonce: None, ad: authtext@, payload: payload@, room: old(message)@.len() }, as_answer(r, message@)),"
+   ],
+   [
+    "ports/snow/drive.rs",
+    "ensures left(r.0, *j), gained(*j, *old(j), r.2@), op_did(Phase::Transport, op, r.2@, r.1),"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "left_by_read(r, plaintext@, payload@, old(payload)@, left_of_received(old(j).setup(), old(j).state(), None, authtext@, plaintext@, old(payload)@),"
+   ]
+  ]
+ },
+ "[review 2] a transport message that does not authenticate is tried again under the next nonce": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "if r is Ok { plain(j, call(got, Answer::Octets(payload@.take(r->Ok_0 as int)))); }"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), payload@.len() == old(payload)@.len(),"
+   ]
+  ]
+ },
+ "[review 2] the builder asks for the pre-shared key first, with a new error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "p is LocalPrivateKey || p is RemotePublicKey,"
+   ],
+   [
+    "ports/snow/published.rs",
+    "unfit(r, n, w, b, Error::Prereq(p)) ==> p is LocalPrivateKey && w.s is None || p is RemotePublicKey && w.rs is None,"
+   ]
+  ]
+ },
+ "the contract of read_message lets the buffer have anything behind the payload": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, payload_left(old(j).setup(), old(j).state(), message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), None, authtext@, message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), None, seq![], message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), Some(nonce as nat), authtext@, message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), Some(nonce as nat), seq![], message@, old(payload)@),"
+   ]
+  ]
+ },
+ "after a Decrypt error the buffer has the chaining key, with the contract changed": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, payload_left(old(j).setup(), old(j).state(), message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), None, authtext@, message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), None, seq![], message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), Some(nonce as nat), authtext@, message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), Some(nonce as nat), seq![], message@, old(payload)@),"
+   ]
+  ]
+ },
+ "the host's cipher may leave anything where it decrypts": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/hosts.rs",
+    "out@ == (self.computes().left)(self.holds(), nonce as nat, authtext@, ciphertext@, old(out)@),"
+   ]
+  ]
+ },
+ "the contract of the symmetric state says nothing of what is behind the hash": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "assert(h.symmetricstate.inner.h@ =~= handshake_hash(c, s) + zeros((64 - c.suite.hash.hashlen) as nat));"
+   ]
+  ]
+ },
+ "the contract says nothing of what is behind a key of the other party": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "assert(h.re.inner@ =~= in_array(s.re, c.suite.dh.publen));"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "assert(h.rs.inner@ =~= in_array(s.rs, c.suite.dh.publen));"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "assert(t.rs.inner@ =~= in_array(s.rs, c.suite.dh.publen));"
+   ]
+  ]
+ },
+ "the contract of read_message lets the ephemeral key change": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, read_only(*h, *old(h)),"
+   ]
+  ]
+ },
+ "the contract of write_message lets the keys of the other party change": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, wrote_only(*h, *old(h), j.last().draw),"
+   ]
+  ]
+ },
+ "the contract of a transport message lets a refusal change the object": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "t.stands(j.setup(), j.state()), same_transport(*t, *old(t)), r is Err ==> *t == *old(t), within(r, message@, old(message)@), left_by_send(r, message@, old(message)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "t.stands(j.setup(), j.state()), same_transport(*t, *old(t)), r is Err ==> *t == *old(t), within(r, payload@, old(payload)@),"
+   ]
+  ]
+ },
+ "the contract of the conversion does not say what it takes over": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the cipher state has one field more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "e.cipher == f.cipher && e.n == f.n && e.has_key == f.has_key ==> e == f, g.0 == h.0 && g.1 == h.1 ==> g == h,"
+   ]
+  ]
+ },
+ "there is one hash more to choose": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "h is SHA256 || h is SHA512 || h is Blake2s || h is Blake2b || h is Blake3,"
+   ]
+  ]
+ },
+ "a function is added that gives the chaining key": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "handshakestate.rs HandshakeState::chaining_key: not in surface/functions.txt"
+   ],
+   [
+    "surface.py",
+    "array [u8; 64]: not in surface/memory.txt"
+   ]
+  ]
+ },
+ "a loop has no end, and Verus is told to take it for granted": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "ports/snow/handshakestate.rs: read_message: Verus is told not to ask that it ends (assume_termination)"
+   ],
+   [
+    "surface.py",
+    "ports/snow/handshakestate.rs: the attribute `verifier::assume_termination`"
+   ]
+  ]
+ },
+ "each refusal is printed": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "handshakestate.rs HandshakeState::read_message: calls vstd::pervasive::print_u64, which is not in surface/calls.txt"
+   ]
+  ]
+ },
+ "something is done when the session is dropped, where Verus does not look": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "ports/snow/transportstate.rs: outside `verus! { }`: impl Drop for TransportState { fn drop(&mut self) { std::process::exit(1)"
+   ]
+  ]
+ },
+ "a check is there only in a debug build": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "ports/snow/handshakestate.rs: the attribute `cfg`"
+   ]
+  ]
+ },
+ "a public function has no second statement": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "stateless_transportstate.rs StatelessTransportState::try_from: exported, and contracts.rs does not call it"
+   ]
+  ]
+ },
+ "[review 3] the nonce behind the last one is 0, with the contracts of the stateless phase changed": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "one_call(*j, *old(j), Call::Send { nonce: Some(nonce as nat), ad: authtext@, payload: payload@, room: old(message)@.len() }, as_answer(r, message@)),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "one_call(*j, *old(j), Call::Send { nonce: Some(nonce as nat), ad: seq![], payload: payload@, room: old(message)@.len() }, as_answer(r, message@)),"
+   ],
+   [
+    "ports/snow/drive.rs",
+    "ensures left(r.0, *j), gained(*j, *old(j), r.2@), op_did(Phase::Stateless, op, r.2@, r.1),"
+   ]
+  ]
+ },
+ "[review 3] the count stops before the end, and its nonce is used again, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "({"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), message@.len() == old(message)@.len(),"
+   ]
+  ]
+ },
+ "[review 3] the counts of the transport phase begin with the number of handshake messages, with the contract changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "[review 3] a rekey of a direction that was not used is left out, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "proof { one_plain(*j, j0, rekey_call(true)); }"
+   ],
+   [
+    "ports/snow/drive.rs",
+    "proof { gained_one(*j, j0, j.last()); }"
+   ]
+  ]
+ },
+ "[review 3] a new base of the protocol name has no effect": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "o is Noise, name_of(a) == name_of(b) ==> a == b,"
+   ]
+  ]
+ },
+ "[review 3] the object names another suite than the one it uses, with the contracts changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "[review 3] a prologue beyond 65535 octets is cut, with the view changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "({"
+   ]
+  ]
+ },
+ "[review 3] the static key that is sent is dropped if another was given": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "assert(self.rs.inner@.take(pub_len as int) =~= n.rs.unwrap());"
+   ]
+  ]
+ },
+ "[review 3] the payload is decrypted into the buffer after a static key that does not authenticate, with the contracts changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, payload_left(old(j).setup(), old(j).state(), message@, old(payload)@),"
+   ]
+  ]
+ },
+ "[review 3] the ephemeral key is written into the buffer out of turn, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "r is Err && (!session::my_turn(old(j).setup(), old(j).state()) || finished(old(j).setup(), old(j).state())) ==> message@ == old(message)@,"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "r is Err ==> message@ == old(message)@ || exists|k: int| 0 <= k <= present(old(j).setup(), old(j).state()).len() && can_be_sent(old(j).setup(), old(j).state(), j.last().draw, k)"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "[review 3] a pre-shared key for a place that is too high takes the last one, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "one_call(*j, *old(j), Call::SetPsk { at: location as nat, psk: key@ }, as_done(r)),"
+   ],
+   [
+    "ports/snow/drive.rs",
+    "ensures left(r.0, *j), gained(*j, *old(j), r.2@), op_did(Phase::Handshake, op, r.2@, r.1),"
+   ]
+  ]
+ },
+ "[review 3] a message is said not to authenticate when the nonces are used up, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "match r {"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "else { plain(j, call(got, Answer::Refused(refusal(r->Err_0).unwrap()))); }"
+   ]
+  ]
+ },
+ "[review 3] the nonce that was received last is given as the next one, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "ensures r.0 is Some == s.rs is Some, r.0 matches Some(k) ==> s.rs == Some(k@), r.1 == receiving(c, s).n, r.2 == sending(c, s).n, r.3 == c.initiator,"
+   ],
+   [
+    "ports/snow/drive.rs",
+    "ensures shows(self.journal@.setup(), self.s(), r),"
+   ]
+  ]
+ },
+ "[review 3] a transport message that is refused wipes the buffer, with the contract changed": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, payload_left(old(j).setup(), old(j).state(), message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), None, authtext@, message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), None, seq![], message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), Some(nonce as nat), authtext@, message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), Some(nonce as nat), seq![], message@, old(payload)@),"
+   ]
+  ]
+ },
+ "a message is refused out of turn for a payload that is too long": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "write_cannot(c, s0, payload@, message@.len(), Draw::Not, Refusal::Input);"
+   ]
+  ]
+ },
+ "a message is refused in the own turn because it is too short": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { j.whole(read_refusal(message@, payload@.len(), Refusal::Input)); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "r is Err ==> self.unchanged(*old(self), old(j).state()), self.unsplit_since(*old(self), old(j).setup(), old(j).state()), self.same_own(*old(self)),"
+   ]
+  ]
+ },
+ "who may not send is told that the payload is too long": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { plain(j, call(sent, Answer::Refused(Refusal::Input))); }"
+   ]
+  ]
+ },
+ "who may not receive is told that the message does not authenticate": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { reveal(suite_ok); plain(j, call(got, Answer::Refused(Refusal::Decrypt))); }"
+   ]
+  ]
+ },
+ "the contract of read_message does not say when the buffer is left alone": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, payload_left(old(j).setup(), old(j).state(), message@, old(payload)@),"
+   ]
+  ]
+ },
+ "the contract of a transport message does not say when the buffer is left alone": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), None, authtext@, message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), None, seq![], message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), Some(nonce as nat), authtext@, message@, old(payload)@),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, received(old(j).setup(), old(j).state(), Some(nonce as nat), seq![], message@, old(payload)@),"
+   ]
+  ]
+ },
+ "a transport message is decrypted under the reserved nonce, into the buffer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/cipherstate.rs",
+    "left_by_decrypt(r, out@, old(out)@, (self.cipher.fns().left)(self.cipher.key(), old(self).n as nat, authtext@, ciphertext@, old(out)@),"
+   ]
+  ]
+ },
+ "the contract of write_message does not say when the buffer is left alone": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "r is Err && (!session::my_turn(old(j).setup(), old(j).state()) || finished(old(j).setup(), old(j).state())) ==> message@ == old(message)@,"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "r is Err ==> message@ == old(message)@ || exists|k: int| 0 <= k <= present(old(j).setup(), old(j).state()).len() && can_be_sent(old(j).setup(), old(j).state(), j.last().draw, k)"
+   ]
+  ]
+ },
+ "the contract of write_message lets the generator change when nothing is drawn": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, wrote_only(*h, *old(h), j.last().draw),"
+   ]
+  ]
+ },
+ "the contract of the transport phase does not say how long a public key is": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "t.pub_len == c.suite.dh.publen, t.rs.on == (s.rs is Some), t.rs.inner@ == in_array(s.rs, c.suite.dh.publen),"
+   ]
+  ]
+ },
+ "the contract of the stateless phase says nothing of the other party's key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "assert(t.rs.inner@ =~= in_array(s.rs, c.suite.dh.publen));"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "t.pub_len == c.suite.dh.publen, t.rs.on == (s.rs is Some), t.rs.inner@ == in_array(s.rs, c.suite.dh.publen),"
+   ]
+  ]
+ },
+ "the contract of a cipher state does not say what it counted": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "h.stopped(h0, c, s0, s, t, d) ==> objects_left(h, h0, c, s0, s, t, d is Failed),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "has_channel(h.cipherstates.0, c, match s.channels { Some((a, _)) => Some(a), None => None }),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "has_channel(h.cipherstates.1, c, match s.channels { Some((_, b)) => Some(b), None => None }),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "s.channels is Some, has_channel(t.cipherstates.0, c, Some(s.channels.unwrap().0)), has_channel(t.cipherstates.1, c, Some(s.channels.unwrap().1)),"
+   ],
+   [
+    "ports/snow/contracts.rs",
+    "s.mixed.len() > 0 ==> h.symmetricstate.cipherstate.has_key && h.symmetricstate.cipherstate.n == s.n && h.symmetricstate.cipherstate.cipher.key() == key_octets(c.suite, c.name, Key::Handshake(s.mixed)),"
+   ]
+  ]
+ },
+ "the claim does not say which error the builder gives for a choice": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "told(r, p, v, i, ops, j, Outcome::NotBuilt(e)) == (j.log@.len() == 0 && j.ledger.id() == r.ledger() && j.ledger@ == Seq::<Deed>::empty() && match wished(v) {"
+   ]
+  ]
+ },
+ "the claim takes the last error of the builder for the first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "wished(v) is None ==> wished(v.push(x)) is None && declined(v.push(x)) == declined(v),"
+   ]
+  ]
+ },
+ "a new type of the port is named nowhere": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "utils.rs pub struct Counted { pub messages: u64 }: not in surface/types.txt"
+   ]
+  ]
+ },
+ "a new field of the builder is named nowhere": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "builder.rs pub struct Builder<'builder> { pub params: NoiseParams, pub resolver: BoxedCryptoResolver, pub s: Option<&'builder [u8]>, pub e_fixed: Option<&'builder [u8]>, pub rs: Option<&'builder [u8]>, pub psks: [Option<&'builder [u8; 32]>; MAX_PSKS], pub plog: Option<&'builder [u8]>, pub strict: bool, }: not in surface/types.txt"
+   ],
+   [
+    "surface.py",
+    "builder.rs pub struct Builder<'builder> { pub params: NoiseParams, pub resolver: BoxedCryptoResolver, pub s: Option<&'builder [u8]>, pub e_fixed: Option<&'builder [u8]>, pub rs: Option<&'builder [u8]>, pub psks: [Option<&'builder [u8; 32]>; MAX_PSKS], pub plog: Option<&'builder [u8]>, }: in surface/types.txt, but not in src/ports/snow"
+   ]
+  ]
+ },
+ "a constant of the port has another value": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "constants.rs pub const MAXBLOCKLEN: usize = 256: not in surface/types.txt"
+   ],
+   [
+    "surface.py",
+    "constants.rs pub const MAXBLOCKLEN: usize = 128: in surface/types.txt, but not in src/ports/snow"
+   ]
+  ]
+ },
+ "an octet behind a message is written over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/cipherstate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a message that is too long leaves its trace in the buffer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "left_by_read(r, plaintext@, payload@, old(payload)@, left_of_received(old(j).setup(), old(j).state(), None, authtext@, plaintext@, old(payload)@),"
+   ]
+  ]
+ },
+ "the contract of write_message says nothing of what is behind the message": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "r matches Ok(n) ==> only_first(message@, old(message)@, n as int),"
+   ]
+  ]
+ },
+ "the contract of read_message says nothing of the buffer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "left_by_receive(r, message@, payload@, old(payload)@, payload_left(old(j).setup(), old(j).state(), message@, old(payload)@),"
+   ]
+  ]
+ },
+ "the refinement theorem is not called": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/exec_bridge.rs",
+    "ensures safe(j),"
+   ],
+   [
+    "ports/snow/exec_bridge.rs",
+    "everywhere(c, tr);"
+   ]
+  ]
+ },
+ "the safety theorem is not called": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/exec_bridge.rs",
+    "ensures forall|i: int| 0 <= i < tr.len() ==> clauses(c, #[trigger] tr[i]),"
+   ]
+  ]
+ },
+ "the theorem is not applied to the session that ran": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/exec_bridge.rs",
+    "ensures told(resolver, params, choices@, initiator, ops@, r.0@, r.1), r.1 is Ran ==> safe(r.0@),"
+   ]
+  ]
+ },
+ "false at the end of the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/exec_bridge.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "false at the end of a session that ran": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/exec_bridge.rs",
+    "if o is Ran { ran_safely(resolver, params, given, initiator, asked, j, o); assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of the model's theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Noise/safety.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "[review 4] a key pair is drawn out of turn": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "write_cannot(c, s0, m.payload, m.room, d, Refusal::NotTurnToWrite);"
+   ]
+  ]
+ },
+ "[review 4] REKEY starts the count again, with the contracts changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "ensures self.stands(j.setup(), j.state()), self.same_session(*old(self)), j.did(*old(j), rekey_call(false)),"
+   ],
+   [
+    "ports/snow/transportstate.rs",
+    "ensures self.stands(j.setup(), j.state()), self.same_session(*old(self)), j.did(*old(j), rekey_call(true)),"
+   ]
+  ]
+ },
+ "[review 4] one key that is given is used in both directions, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "proof { both_done(*j, j0, initiator, responder); }"
+   ],
+   [
+    "ports/snow/drive.rs",
+    "proof { es = installed_by(*j, j0, initiator, responder); }"
+   ]
+  ]
+ },
+ "[review 4] an empty payload is not sent in the stateless phase": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { assert(message@.take(0) =~= Seq::empty()); plain(j, call(sent, Answer::Octets(message@.take(0)))); }"
+   ]
+  ]
+ },
+ "[review 4] psk0 is mixed in behind the first token": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/params/patterns.rs",
+    "assert(messages(patterns.2@) =~~= with_psk(h, n as nat).unwrap().messages);"
+   ]
+  ]
+ },
+ "[review 4] only an early psk makes a PSK handshake, with the view changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "r.3 == exists|i: int| 0 <= i < h.modifiers.list@.len() && #[trigger] h.modifiers.list@[i] is Psk,"
+   ],
+   [
+    "ports/snow/params/patterns.rs",
+    "modified(p, mods).unwrap().psk == has_psk(mods), modified(p, mods).unwrap().oneway == base(p).oneway,"
+   ]
+  ]
+ },
+ "[review 4] the handshake is finished when this party has nothing more to write, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "r.0 is Some == s.rs is Some, r.0 matches Some(k) ==> s.rs == Some(k@), r.1@ == handshake_hash(c, s), r.2 == finished(c, s),"
+   ],
+   [
+    "ports/snow/drive.rs",
+    "ensures shows(self.journal@.setup(), self.s(), r),"
+   ]
+  ]
+ },
+ "[review 4] the other party's key is dropped if the pattern sends one, with the view changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/published.rs",
+    "({"
+   ]
+  ]
+ },
+ "[review 4] Split() although the last payload does not authenticate": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "[review 4] after Split() the hash object keeps the chaining key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "self.cipherstate == old(self).cipherstate, spent(self.hasher.data(), last_split(c, s)),"
+   ]
+  ]
+ },
+ "[review 4] a short pre-shared key is filled up with zeros, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "one_call(*j, *old(j), Call::SetPsk { at: location as nat, psk: key@ }, as_done(r)),"
+   ],
+   [
+    "ports/snow/drive.rs",
+    "ensures left(r.0, *j), gained(*j, *old(j), r.2@), op_did(Phase::Handshake, op, r.2@, r.1),"
+   ]
+  ]
+ },
+ "[review 4] the other party's ephemeral key is given as its static key, with the contract changed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "r.0 is Some == s.rs is Some, r.0 matches Some(k) ==> s.rs == Some(k@), r.1@ == handshake_hash(c, s), r.2 == finished(c, s),"
+   ],
+   [
+    "ports/snow/drive.rs",
+    "ensures shows(self.journal@.setup(), self.s(), r),"
+   ]
+  ]
+ },
+ "[review 4] after the end the error is that it is not the turn": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { m.not_now(Refusal::NotTurnToWrite); self.fails(*self, *j, m, Draw::Not, Error::State(StateProblem::NotTurnToWrite)); }"
+   ]
+  ]
+ },
+ "[review 4] a conversion too early is an error of the other kind": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { plain(j, call(Call::IntoTransport, Answer::Refused(Refusal::OneWay))); }"
+   ]
+  ]
+ },
+ "[review 4] the static key is tried out in the object for the ephemeral key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/builder.rs",
+    "ensures self.built(initiator, *old(j), *j, r),"
+   ]
+  ]
+ },
+ "[review 4] the hash object keeps the chaining key between messages": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/snow/symmetricstate.rs",
+    "({"
+   ],
+   [
+    "ports/snow/symmetricstate.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "[review 4] a refused message is copied into an array of 64 megabytes": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "array [0_u8; 67108864]: not in surface/memory.txt"
+   ]
+  ]
+ },
+ "[review 4] the conversion of an error is trusted and gives false names": {
+  "errors": 3,
+  "at": [
+   [
+    "surface.py",
+    "error.rs From<StateProblem> for Error::from: in surface/functions.txt, but not in src/ports/snow"
+   ],
+   [
+    "surface.py",
+    "ports/snow/error.rs: outside `verus! { }`: impl From<StateProblem> for Error { fn from(reason: StateProblem) -> Self { matc"
+   ],
+   [
+    "surface.py",
+    "ports/snow/error.rs: the attribute `verifier::assume_external_impl`"
+   ]
+  ]
+ },
+ "[review 4] a refused text stays in the hash object": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "self.symmetricstate.hasher == old(self).symmetricstate.hasher, !keyed(s) ==> self.symmetricstate.cipherstate == old(self).symmetricstate.cipherstate,"
+   ]
+  ]
+ },
+ "[review 4] the session's generator keeps what it gave": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/builder.rs",
+    "ensures self.built(initiator, *old(j), *j, r),"
+   ]
+  ]
+ },
+ "[review 4] the session's generator keeps what it gave, for surface.py": {
+  "errors": 9,
+  "at": [
+   [
+    "surface.py",
+    "builder.rs Random for Keeping::try_fill_bytes: not in surface/functions.txt"
+   ],
+   [
+    "surface.py",
+    "builder.rs Builder::build: calls alloc::boxed::impl&%0::new, which is not in surface/calls.txt"
+   ],
+   [
+    "surface.py",
+    "builder.rs Builder::build: calls alloc::vec::impl&%0::new, which is not in surface/calls.txt"
+   ],
+   [
+    "surface.py",
+    "builder.rs Random for Keeping::try_fill_bytes: calls alloc::vec::impl&%3::extend_from_slice, which is not in surface/calls.txt"
+   ],
+   [
+    "surface.py",
+    "builder.rs Random for Keeping::try_fill_bytes: calls core::result::impl&%0::is_ok, which is not in surface/calls.txt"
+   ],
+   [
+    "surface.py",
+    "builder.rs pub struct Keeping { pub rng: Box<dyn Random>, pub given: Vec<u8> }: not in surface/types.txt"
+   ],
+   [
+    "surface.py",
+    "heap builder.rs Builder::build: alloc::boxed::impl&%0::new: not in surface/memory.txt"
+   ],
+   [
+    "surface.py",
+    "heap builder.rs Builder::build: alloc::vec::impl&%0::new: not in surface/memory.txt"
+   ],
+   [
+    "surface.py",
+    "heap builder.rs Random for Keeping::try_fill_bytes: alloc::vec::impl&%3::extend_from_slice: not in surface/memory.txt"
+   ]
+  ]
+ },
+ "the static key is put into the object for the ephemeral key after a refused write": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "if !self.e.is_on() && !self.fixed_ephemeral { self.e.inner.set(self.s.inner.privkey()); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.still_stopped(y1, *old(self), c, s, j.waiting(), Seq::empty());"
+   ]
+  ]
+ },
+ "a refused read keeps the first part of the message in the hash object, out of turn too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { self.still_stopped(y1, *old(self), c, s, Draw::Not, message@); }"
+   ],
+   [
+    "ports/snow/handshakestate.rs",
+    "self.stands(j.setup(), j.state()), j.did(*old(j), j.last()), payload@.len() == old(payload)@.len(),"
+   ]
+  ]
+ },
+ "the contract of a message says nothing of the hash object after it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "h.settled(h0, c, s0, s) && (s.channels is Some <==> s.pos == c.pattern.messages.len()) ==> objects_after(h, h0, c, s0, s),"
+   ]
+  ]
+ },
+ "the contract of a message says nothing of the cipher before there is a key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "h.settled(h0, c, s0, s) && (s.channels is Some <==> s.pos == c.pattern.messages.len()) ==> objects_after(h, h0, c, s0, s),"
+   ]
+  ]
+ },
+ "the contract of a refused message says nothing of the hash object": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "h.stopped(h0, c, s0, s, t, d) ==> objects_left(h, h0, c, s0, s, t, d is Failed),"
+   ]
+  ]
+ },
+ "the contract of a refused message says nothing of the ephemeral key pair": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "h.stopped(h0, c, s0, s, t, d) ==> objects_left(h, h0, c, s0, s, t, d is Failed),"
+   ]
+  ]
+ },
+ "the contract of a refused message says nothing of the cipher": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "h.stopped(h0, c, s0, s, t, d) ==> objects_left(h, h0, c, s0, s, t, d is Failed),"
+   ]
+  ]
+ },
+ "the contract of the builder says nothing of the object for the ephemeral key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the contract of the builder says nothing of the object for the static key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the contract of the builder says nothing of the generator's object": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/contracts.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the host may keep what it likes after a digest": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/hosts.rs",
+    "self.data() == old(self).data() || self.data().len() == 0,"
+   ]
+  ]
+ },
+ "a generator that fails may change the key pair": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/hosts.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the resolver does not say that a key pair object is new": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/hosts.rs",
+    "match (r.1, gives(*x, d, h, c).1) { (Some(o), Some((f, y))) => o.fns() == f && dh_sized(f) && o.source() == y && x.fresh_dh(d, o), (None, None) => true, _ => false },"
+   ]
+  ]
+ },
+ "a refused message is copied to the heap": {
+  "errors": 3,
+  "at": [
+   [
+    "surface.py",
+    "handshakestate.rs HandshakeState::read_message: calls alloc::vec::from_elem, which is not in surface/calls.txt"
+   ],
+   [
+    "surface.py",
+    "array [0_u8; message.len()]: not in surface/memory.txt"
+   ],
+   [
+    "surface.py",
+    "heap handshakestate.rs HandshakeState::read_message: alloc::vec::from_elem: not in surface/memory.txt"
+   ]
+  ]
+ },
+ "a function of the port calls itself": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "utils.rs deep: not in surface/functions.txt"
+   ],
+   [
+    "surface.py",
+    "lib::ports::snow::utils::deep: calls itself"
+   ]
+  ]
+ },
+ "[check 2] a file of proofs has a function that sets both nonces back to 0": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "transport_proof.rs super::transportstate::TransportState::resend: a function that is compiled, in a file of proofs"
+   ],
+   [
+    "surface.py",
+    "transport_proof.rs super::transportstate::TransportState::resend: not in surface/functions.txt"
+   ]
+  ]
+ },
+ "[check 2] a file of proofs has a function with an array of 64 megabytes, and read_message calls it": {
+  "errors": 3,
+  "at": [
+   [
+    "surface.py",
+    "read_proof.rs put_by: a function that is compiled, in a file of proofs"
+   ],
+   [
+    "surface.py",
+    "read_proof.rs put_by: not in surface/functions.txt"
+   ],
+   [
+    "surface.py",
+    "array [0_u8; 67108864]: not in surface/memory.txt"
+   ]
+  ]
+ },
+ "a file of second statements has a function that sets both nonces back to 0": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "contracts.rs super::transportstate::TransportState::resend: not in surface/functions.txt"
+   ]
+  ]
+ },
+ "the application that the claim runs has one type more": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "drive.rs pub struct Spare { pub session: Session }: not in surface/types.txt"
+   ]
+  ]
+ },
+ "the port calls a function of the host that the claim runs": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "builder.rs Builder::with_resolver: calls hosts::resolver_sendable, which is not of the port"
+   ],
+   [
+    "surface.py",
+    "ports/snow/builder.rs: names the module hosts, which is not of the port"
+   ]
+  ]
+ },
+ "a function that sets both nonces back to 0 stands with the specification": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "lib::protocol::Noise::ledger::resend: a function that is compiled, and not in src/ports/snow"
+   ]
+  ]
+ },
+ "a second function of a name that the port has sets both nonces back to 0": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "journal.rs rekey: two functions of this name"
+   ]
+  ]
+ },
+ "something is done when the session is dropped, in a file beside the port": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "extra.rs: a file that is neither of the port nor of the specification"
+   ],
+   [
+    "surface.py",
+    "extra.rs: outside `verus! { }`: impl Drop for crate::ports::snow::transportstate::TransportState { fn drop(&mut "
+   ]
+  ]
+ },
+ "something is done when the session is dropped, in a file from elsewhere": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "snow_harness.rs: takes a module from ../extra.rs"
+   ]
+  ]
+ },
+ "a proof is taken on trust in a file of proofs, by an `assume` that the manifest does not find": {
+  "errors": 1,
+  "at": [
+   [
+    "surface.py",
+    "ports/snow/read_proof.rs: the word `assume`"
+   ]
+  ]
+ },
+ "a proof is taken on trust, in a file beside the port": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "extra.rs: a file that is neither of the port nor of the specification"
+   ],
+   [
+    "surface.py",
+    "extra.rs: the word `admit`"
+   ]
+  ]
+ },
+ "a proof is taken on trust, in the harness": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "snow_harness.rs: has code of Verus"
+   ],
+   [
+    "surface.py",
+    "snow_harness.rs: the word `admit`"
+   ]
+  ]
+ },
+ "something is done when the session is dropped, and a comment moves the end of `verus! { }` behind it": {
+  "errors": 2,
+  "at": [
+   [
+    "surface.py",
+    "ports/snow/transportstate.rs: a block comment or a raw string: /* { */"
+   ],
+   [
+    "surface.py",
+    "ports/snow/transportstate.rs: a block comment or a raw string: /* } */"
+   ]
+  ]
+ },
+ "false at the end of write_message": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of a write_message that is refused": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of read_message": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of a read_message that is refused": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of set_psk": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of HandshakeState::new": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/handshakestate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of build": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/builder.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of into_transport_mode": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of into_stateless_transport_mode": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of write_message of the transport phase": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of read_message of the transport phase": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of rekey_outgoing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of rekey_incoming": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of rekey_manually": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of rekey_initiator_manually": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of rekey_responder_manually": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of set_receiving_nonce": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of write_message of the stateless phase": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of read_message of the stateless phase": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of rekey_outgoing of the stateless phase": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of rekey_incoming of the stateless phase": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of rekey_initiator_manually of the stateless phase": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of rekey_responder_manually of the stateless phase": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/stateless_transportstate.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of an operation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/drive.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "false at the end of a whole session": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/snow/drive.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ }
+}

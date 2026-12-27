@@ -1,0 +1,77 @@
+# Every type, type alias, trait and constant of src/ports/snow with its parts, one a line (scripts/snow/surface.py). A field or a variant
+# that is not here has no second statement: whoever adds one says in contracts.rs or published.rs what it does.
+builder.rs pub const MAX_PSKS: usize = 10
+builder.rs pub struct Builder<'builder> { pub params: NoiseParams, pub resolver: BoxedCryptoResolver, pub s: Option<&'builder [u8]>, pub e_fixed: Option<&'builder [u8]>, pub rs: Option<&'builder [u8]>, pub psks: [Option<&'builder [u8; 32]>; MAX_PSKS], pub plog: Option<&'builder [u8]>, }
+builder.rs pub ghost struct Wishes { pub s: Option<Bytes>, pub fixed_e: Option<Bytes>, pub rs: Option<Bytes>, pub prologue: Option<Bytes>, pub psks: Seq<Option<Bytes>>, }
+cipherstate.rs pub struct CipherState { pub cipher: Box<dyn Cipher>, pub n: u64, pub has_key: bool, }
+cipherstate.rs pub struct CipherStates(pub CipherState, pub CipherState)
+cipherstate.rs pub struct StatelessCipherState { pub cipher: Box<dyn Cipher>, pub has_key: bool, }
+cipherstate.rs pub struct StatelessCipherStates(pub StatelessCipherState, pub StatelessCipherState)
+constants.rs pub const PSKLEN: usize = 32
+constants.rs pub const CIPHERKEYLEN: usize = 32
+constants.rs pub const TAGLEN: usize = 16
+constants.rs pub const MAXHASHLEN: usize = 64
+constants.rs pub const MAXBLOCKLEN: usize = 128
+constants.rs pub const MAXMSGLEN: usize = 65535
+constants.rs pub const MAXDHLEN: usize = 56
+error.rs pub enum Error { Pattern(PatternProblem), Init(InitStage), Prereq(Prerequisite), State(StateProblem), Input, Dh, Decrypt, Rng, }
+error.rs pub enum PatternProblem { TooFewParameters, TooManyParameters, UnsupportedHandshakeType, UnsupportedBaseType, UnsupportedHashType, UnsupportedDhType, UnsupportedCipherType, InvalidPsk, DuplicateModifier, UnsupportedModifier, }
+error.rs pub enum InitStage { ValidateKeyLengths, ValidatePskLengths, ValidateCipherTypes, GetRngImpl, GetDhImpl, GetCipherImpl, GetHashImpl, ValidatePskPosition, ParameterOverwrite, }
+error.rs pub enum Prerequisite { LocalPrivateKey, RemotePublicKey, }
+error.rs pub enum StateProblem { MissingKeyMaterial, MissingPsk, NotTurnToWrite, NotTurnToRead, HandshakeNotFinished, HandshakeAlreadyFinished, OneWay, Exhausted, }
+handshakestate.rs pub struct HandshakeState { pub rng: Box<dyn Random>, pub symmetricstate: SymmetricState, pub cipherstates: CipherStates, pub s: Toggle<Box<dyn Dh>>, pub e: Toggle<Box<dyn Dh>>, pub fixed_ephemeral: bool, pub rs: Toggle<[u8; MAXDHLEN]>, pub re: Toggle<[u8; MAXDHLEN]>, pub initiator: bool, pub params: NoiseParams, pub psks: [Option<[u8; PSKLEN]>; 10], pub my_turn: bool, pub message_patterns: MessagePatterns, pub pattern_position: usize, }
+handshakestate.rs pub struct HandshakeCheckpoint { pub rs: Toggle<[u8; MAXDHLEN]>, pub re: Toggle<[u8; MAXDHLEN]>, pub symmetric_state: SymmetricStateCheckpoint, }
+journal.rs pub type Log = Seq<Entry<P>>
+journal.rs pub tracked struct Journal { pub log: GLog<P>, pub received: GHist<Msg>, pub sent: GHist<Msg>, pub input: IoRec<Msg>, pub output: IoRec<Msg>, pub ledger: Ledger, }
+journal.rs pub struct At { pub old: Journal, pub e: Event, pub made: Seq<Seal>, }
+params/mod.rs derive(Copy, Clone) pub enum BaseChoice { Noise, }
+params/mod.rs derive(Copy, Clone) pub enum DHChoice { Curve25519, Curve448, }
+params/mod.rs derive(Copy, Clone) pub enum CipherChoice { ChaChaPoly, XChaChaPoly, AESGCM, }
+params/mod.rs derive(Copy, Clone) pub enum HashChoice { SHA256, SHA512, Blake2s, Blake2b, Blake3, }
+params/mod.rs pub struct NoiseParams { pub name: String, pub base: BaseChoice, pub handshake: HandshakeChoice, pub dh: DHChoice, pub cipher: CipherChoice, pub hash: HashChoice, }
+params/patterns.rs derive(Copy, Clone) pub enum DhToken { Ee, Es, Se, Ss, }
+params/patterns.rs derive(Copy, Clone) pub enum Token { E, S, Dh(DhToken), Psk(u8), }
+params/patterns.rs derive(Copy, Clone) pub enum HandshakePattern { N, X, K, NN, NK, NX, XN, XK, XX, KN, KK, KX, IN, IK, IX, NK1, NX1, X1N, X1K, XK1, X1K1, X1X, XX1, X1X1, K1N, K1K, KK1, K1K1, K1X, KX1, K1X1, I1N, I1K, IK1, I1K1, I1X, IX1, I1X1 }
+params/patterns.rs derive(Copy, Clone) pub enum HandshakeModifier { Psk(u8), Fallback, }
+params/patterns.rs pub struct HandshakeModifierList { pub list: Vec<HandshakeModifier>, }
+params/patterns.rs pub struct HandshakeChoice { pub pattern: HandshakePattern, pub modifiers: HandshakeModifierList, }
+params/patterns.rs pub type PremessagePatterns = &'static [Token]
+params/patterns.rs pub type MessagePatterns = Vec<Vec<Token>>
+params/patterns.rs pub struct HandshakeTokens { pub premsg_pattern_i: PremessagePatterns, pub premsg_pattern_r: PremessagePatterns, pub msg_patterns: MessagePatterns, }
+params/patterns.rs pub type Patterns = (PremessagePatterns, PremessagePatterns, MessagePatterns)
+resolvers/mod.rs pub type BoxedCryptoResolver = Box<dyn CryptoResolver>
+resolvers/mod.rs pub trait CryptoResolver: Send
+resolvers/mod.rs pub struct FallbackResolver { pub preferred: BoxedCryptoResolver, pub fallback: BoxedCryptoResolver, }
+stateless_transportstate.rs pub struct StatelessTransportState { pub cipherstates: StatelessCipherStates, pub pattern: HandshakePattern, pub pub_len: usize, pub rs: Toggle<[u8; MAXDHLEN]>, pub initiator: bool, }
+symmetricstate.rs derive(Copy, Clone) pub struct SymmetricStateData { pub h: [u8; MAXHASHLEN], pub ck: [u8; MAXHASHLEN], pub has_key: bool, pub cipher_key: [u8; CIPHERKEYLEN], }
+symmetricstate.rs pub struct SymmetricStateCheckpoint { pub inner: SymmetricStateData, pub cipher_n: u64, }
+symmetricstate.rs pub struct SymmetricState { pub cipherstate: CipherState, pub hasher: Box<dyn Hash>, pub inner: SymmetricStateData, }
+transportstate.rs pub struct TransportState { pub cipherstates: CipherStates, pub pattern: HandshakePattern, pub pub_len: usize, pub rs: Toggle<[u8; MAXDHLEN]>, pub initiator: bool, }
+types.rs pub trait Random: Send + Sync
+types.rs pub trait Dh: Send + Sync
+types.rs pub trait Cipher: Send + Sync
+types.rs pub trait Hash: Send + Sync
+utils.rs derive(Clone, Copy) pub struct Toggle<T> { pub inner: T, pub on: bool, }
+read_proof.rs pub ghost struct Reading { pub j0: Journal, pub message: Bytes, pub room: nat, }
+write_proof.rs pub ghost struct Writing { pub j0: Journal, pub payload: Bytes, pub room: nat, pub before: Bytes, }
+# Not of the port: the application and the host that the claim runs, and the host's traits as hosts.rs states them again.
+drive.rs pub enum Choice<'a> { Psk(u8, &'a [u8; PSKLEN]), LocalPrivateKey(&'a [u8]), FixedEphemeralKey(&'a [u8]), Prologue(&'a [u8]), RemotePublicKey(&'a [u8]), }
+drive.rs pub enum Op { Write { payload: Vec<u8>, room: usize }, Read { message: Vec<u8>, room: usize }, SetPsk { location: usize, key: Vec<u8> }, IntoTransport, IntoStateless, Send { ad: Option<Vec<u8>>, payload: Vec<u8>, room: usize }, Receive { ad: Option<Vec<u8>>, message: Vec<u8>, room: usize }, SendWith { nonce: u64, ad: Option<Vec<u8>>, payload: Vec<u8>, room: usize }, ReceiveWith { nonce: u64, ad: Option<Vec<u8>>, message: Vec<u8>, room: usize }, RekeyOutgoing, RekeyIncoming, RekeyManually { initiator: Option<[u8; CIPHERKEYLEN]>, responder: Option<[u8; CIPHERKEYLEN]> }, RekeyInitiatorManually([u8; CIPHERKEYLEN]), RekeyResponderManually([u8; CIPHERKEYLEN]), SetReceivingNonce(u64), }
+drive.rs pub enum Reply { NoSuchCall, Done, Octets(Vec<u8>), Refused(Error), }
+drive.rs pub enum Seen { Handshake { initiator: bool, my_turn: bool, finished: bool, encrypted: bool, remote_static: Option<Vec<u8>>, hash: Vec<u8> }, Transport { initiator: bool, remote_static: Option<Vec<u8>>, sending: u64, receiving: u64 }, Stateless { initiator: bool, remote_static: Option<Vec<u8>> }, Gone, }
+drive.rs pub struct Told { pub reply: Reply, pub seen: Seen, }
+drive.rs pub enum Session { Handshake(HandshakeState), Transport(TransportState), Stateless(StatelessTransportState), Gone, }
+drive.rs pub struct Party { pub session: Session, pub journal: Tracked<Journal>, }
+drive.rs pub enum Outcome { NotBuilt(Error), Ran { first: Seen, told: Vec<Told> }, }
+hosts.rs pub trait RandomHost: Send + Sync
+hosts.rs pub trait DhHost: Send + Sync
+hosts.rs pub trait CipherHost: Send + Sync
+hosts.rs pub trait HashHost: Send + Sync
+hosts.rs pub trait ResolverHost: Send
+hosts.rs pub struct ToPort<T>(pub T)
+hosts.rs pub struct OfPort<T>(pub T)
+hosts.rs pub struct ToyRandom { pub licence: Tracked<Licence> }
+hosts.rs pub struct ToyDh { pub key: [u8; 32] }
+hosts.rs pub struct ToyCipher { pub key: [u8; 32], pub licence: Tracked<Licence> }
+hosts.rs pub struct ToyHash { pub input: Vec<u8> }
+hosts.rs pub struct ToyResolver { pub licence: Tracked<Licence> }

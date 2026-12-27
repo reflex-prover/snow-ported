@@ -1,0 +1,332 @@
+# Every function of src/ports/snow that is compiled, one a line: its file, its type or trait, its name, and what holds it
+# (scripts/snow/surface.py). read_proof.rs, transport_proof.rs and write_proof.rs may have none.
+#   exported  upstream's crate exports it: contracts.rs calls it, and says what it does
+#   host      a function of the host's traits: hosts.rs says what it does
+#   inside    called by the others only
+#   claim     not of the port, which may not call it: a second statement, or the application and the host that the claim runs
+builder.rs Builder::build inside
+builder.rs Builder::build_initiator exported
+builder.rs Builder::build_responder exported
+builder.rs Builder::fixed_ephemeral_key_for_testing_only exported
+builder.rs Builder::local_private_key exported
+builder.rs Builder::prologue exported
+builder.rs Builder::psk exported
+builder.rs Builder::remote_public_key exported
+builder.rs Builder::with_resolver exported
+cipherstate.rs CipherState::decrypt_ad inside
+cipherstate.rs CipherState::encrypt_ad inside
+cipherstate.rs CipherState::name inside
+cipherstate.rs CipherState::new inside
+cipherstate.rs CipherState::nonce inside
+cipherstate.rs CipherState::rekey inside
+cipherstate.rs CipherState::rekey_manually inside
+cipherstate.rs CipherState::set inside
+cipherstate.rs CipherState::set_nonce inside
+cipherstate.rs CipherStates::new inside
+cipherstate.rs CipherStates::rekey_initiator inside
+cipherstate.rs CipherStates::rekey_initiator_manually inside
+cipherstate.rs CipherStates::rekey_responder inside
+cipherstate.rs CipherStates::rekey_responder_manually inside
+cipherstate.rs StatelessCipherState::decrypt_ad inside
+cipherstate.rs StatelessCipherState::encrypt_ad inside
+cipherstate.rs StatelessCipherState::from inside
+cipherstate.rs StatelessCipherState::rekey inside
+cipherstate.rs StatelessCipherState::rekey_manually inside
+cipherstate.rs StatelessCipherStates::from inside
+cipherstate.rs StatelessCipherStates::rekey_initiator inside
+cipherstate.rs StatelessCipherStates::rekey_initiator_manually inside
+cipherstate.rs StatelessCipherStates::rekey_responder inside
+cipherstate.rs StatelessCipherStates::rekey_responder_manually inside
+cipherstate.rs validate_nonce inside
+error.rs From<InitStage> for Error::from exported
+error.rs From<PatternProblem> for Error::from exported
+error.rs From<Prerequisite> for Error::from exported
+error.rs From<StateProblem> for Error::from exported
+handshakestate.rs HandshakeState::_read_message inside
+handshakestate.rs HandshakeState::_write_message inside
+handshakestate.rs HandshakeState::check_rest inside
+handshakestate.rs HandshakeState::checkpoint inside
+handshakestate.rs HandshakeState::dh inside
+handshakestate.rs HandshakeState::dh_len inside
+handshakestate.rs HandshakeState::get_handshake_hash exported
+handshakestate.rs HandshakeState::get_remote_static exported
+handshakestate.rs HandshakeState::into_stateless_transport_mode exported
+handshakestate.rs HandshakeState::into_transport_mode exported
+handshakestate.rs HandshakeState::is_handshake_finished exported
+handshakestate.rs HandshakeState::is_initiator exported
+handshakestate.rs HandshakeState::is_my_turn exported
+handshakestate.rs HandshakeState::new inside
+handshakestate.rs HandshakeState::pub_len inside
+handshakestate.rs HandshakeState::read_e inside
+handshakestate.rs HandshakeState::read_message exported
+handshakestate.rs HandshakeState::read_s inside
+handshakestate.rs HandshakeState::restore inside
+handshakestate.rs HandshakeState::set_psk exported
+handshakestate.rs HandshakeState::was_write_payload_encrypted exported
+handshakestate.rs HandshakeState::write_e inside
+handshakestate.rs HandshakeState::write_message exported
+handshakestate.rs HandshakeState::write_payload inside
+handshakestate.rs HandshakeState::write_s inside
+journal.rs draw inside
+journal.rs encrypt inside
+journal.rs rekey inside
+params/mod.rs NoiseParams::new exported
+params/mod.rs derived for BaseChoice::clone inside
+params/mod.rs derived for CipherChoice::clone inside
+params/mod.rs derived for DHChoice::clone inside
+params/mod.rs derived for HashChoice::clone inside
+params/patterns.rs HandshakeChoice::is_psk exported
+params/patterns.rs HandshakePattern::is_oneway exported
+params/patterns.rs HandshakePattern::need_known_remote_pubkey exported
+params/patterns.rs HandshakePattern::needs_local_static_key exported
+params/patterns.rs HandshakeTokens::try_from inside
+params/patterns.rs apply_psk_modifier inside
+params/patterns.rs derived for DhToken::clone inside
+params/patterns.rs derived for HandshakeModifier::clone inside
+params/patterns.rs derived for HandshakePattern::clone inside
+params/patterns.rs derived for Token::clone inside
+resolvers/mod.rs CryptoResolver for FallbackResolver::resolve_cipher host
+resolvers/mod.rs CryptoResolver for FallbackResolver::resolve_dh host
+resolvers/mod.rs CryptoResolver for FallbackResolver::resolve_hash host
+resolvers/mod.rs CryptoResolver for FallbackResolver::resolve_rng host
+resolvers/mod.rs CryptoResolver::resolve_cipher host
+resolvers/mod.rs CryptoResolver::resolve_dh host
+resolvers/mod.rs CryptoResolver::resolve_hash host
+resolvers/mod.rs CryptoResolver::resolve_rng host
+resolvers/mod.rs FallbackResolver::new exported
+stateless_transportstate.rs StatelessTransportState::get_remote_static exported
+stateless_transportstate.rs StatelessTransportState::is_initiator exported
+stateless_transportstate.rs StatelessTransportState::new inside
+stateless_transportstate.rs StatelessTransportState::read_message exported
+stateless_transportstate.rs StatelessTransportState::read_message_with_additional_data exported
+stateless_transportstate.rs StatelessTransportState::rekey_incoming exported
+stateless_transportstate.rs StatelessTransportState::rekey_initiator_manually exported
+stateless_transportstate.rs StatelessTransportState::rekey_manually exported
+stateless_transportstate.rs StatelessTransportState::rekey_outgoing exported
+stateless_transportstate.rs StatelessTransportState::rekey_responder_manually exported
+stateless_transportstate.rs StatelessTransportState::try_from exported
+stateless_transportstate.rs StatelessTransportState::write_message exported
+stateless_transportstate.rs StatelessTransportState::write_message_with_additional_data exported
+symmetricstate.rs SymmetricState::checkpoint inside
+symmetricstate.rs SymmetricState::decrypt_and_mix_hash inside
+symmetricstate.rs SymmetricState::encrypt_and_mix_hash inside
+symmetricstate.rs SymmetricState::handshake_hash inside
+symmetricstate.rs SymmetricState::has_key inside
+symmetricstate.rs SymmetricState::initialize inside
+symmetricstate.rs SymmetricState::mix_hash inside
+symmetricstate.rs SymmetricState::mix_key inside
+symmetricstate.rs SymmetricState::mix_key_and_hash inside
+symmetricstate.rs SymmetricState::new inside
+symmetricstate.rs SymmetricState::restore inside
+symmetricstate.rs SymmetricState::split inside
+symmetricstate.rs SymmetricState::split_raw inside
+symmetricstate.rs SymmetricStateData::default inside
+symmetricstate.rs derived for SymmetricStateData::clone inside
+transportstate.rs TransportState::get_remote_static exported
+transportstate.rs TransportState::is_initiator exported
+transportstate.rs TransportState::new inside
+transportstate.rs TransportState::read_message exported
+transportstate.rs TransportState::read_message_with_additional_data exported
+transportstate.rs TransportState::receiving_nonce exported
+transportstate.rs TransportState::rekey_incoming exported
+transportstate.rs TransportState::rekey_initiator_manually exported
+transportstate.rs TransportState::rekey_manually exported
+transportstate.rs TransportState::rekey_outgoing exported
+transportstate.rs TransportState::rekey_responder_manually exported
+transportstate.rs TransportState::sending_nonce exported
+transportstate.rs TransportState::set_receiving_nonce exported
+transportstate.rs TransportState::try_from exported
+transportstate.rs TransportState::write_message exported
+transportstate.rs TransportState::write_message_with_additional_data exported
+types.rs Cipher::decrypt host
+types.rs Cipher::encrypt host
+types.rs Cipher::name host
+types.rs Cipher::rekey host
+types.rs Cipher::set host
+types.rs Dh::dh host
+types.rs Dh::dh_len host
+types.rs Dh::generate host
+types.rs Dh::name host
+types.rs Dh::priv_len host
+types.rs Dh::privkey host
+types.rs Dh::pub_len host
+types.rs Dh::pubkey host
+types.rs Dh::set host
+types.rs Hash::block_len host
+types.rs Hash::hash_len host
+types.rs Hash::hkdf host
+types.rs Hash::hmac host
+types.rs Hash::input host
+types.rs Hash::name host
+types.rs Hash::reset host
+types.rs Hash::result host
+types.rs Random::try_fill_bytes host
+utils.rs Toggle<T>::enable inside
+utils.rs Toggle<T>::get inside
+utils.rs Toggle<T>::is_on inside
+utils.rs Toggle<T>::off inside
+utils.rs Toggle<T>::on inside
+utils.rs derived for Toggle::clone inside
+contracts.rs build claim
+contracts.rs builder claim
+contracts.rs builder_fixed_ephemeral_key claim
+contracts.rs builder_local_private_key claim
+contracts.rs builder_prologue claim
+contracts.rs builder_psk claim
+contracts.rs builder_remote_public_key claim
+contracts.rs errors_from claim
+contracts.rs fallback_new claim
+contracts.rs handshake_look claim
+contracts.rs into_stateless_transport_mode claim
+contracts.rs into_transport_mode claim
+contracts.rs params_new claim
+contracts.rs pattern_look claim
+contracts.rs pattern_tokens claim
+contracts.rs read_message claim
+contracts.rs receive claim
+contracts.rs receive_with_additional_data claim
+contracts.rs rekey_incoming claim
+contracts.rs rekey_initiator_manually claim
+contracts.rs rekey_manually claim
+contracts.rs rekey_outgoing claim
+contracts.rs rekey_responder_manually claim
+contracts.rs send claim
+contracts.rs send_with_additional_data claim
+contracts.rs set_psk claim
+contracts.rs set_receiving_nonce claim
+contracts.rs stateless_look claim
+contracts.rs stateless_receive claim
+contracts.rs stateless_receive_with_additional_data claim
+contracts.rs stateless_rekey_incoming claim
+contracts.rs stateless_rekey_initiator_manually claim
+contracts.rs stateless_rekey_manually claim
+contracts.rs stateless_rekey_outgoing claim
+contracts.rs stateless_rekey_responder_manually claim
+contracts.rs stateless_send claim
+contracts.rs stateless_send_with_additional_data claim
+contracts.rs stateless_try_from claim
+contracts.rs transport_look claim
+contracts.rs transport_try_from claim
+contracts.rs write_message claim
+drive.rs Party::call claim
+drive.rs Party::look claim
+drive.rs call_handshake claim
+drive.rs call_stateless claim
+drive.rs call_transport claim
+drive.rs configure claim
+drive.rs copied claim
+drive.rs open claim
+drive.rs operate claim
+drive.rs rekey_stateless claim
+drive.rs rekey_transport claim
+drive.rs reply_of claim
+drive.rs run claim
+exec_bridge.rs theorem_exec_snow claim
+hosts.rs Cipher for ToPort<T>::decrypt claim
+hosts.rs Cipher for ToPort<T>::encrypt claim
+hosts.rs Cipher for ToPort<T>::name claim
+hosts.rs Cipher for ToPort<T>::rekey claim
+hosts.rs Cipher for ToPort<T>::set claim
+hosts.rs Cipher for ToyCipher::decrypt claim
+hosts.rs Cipher for ToyCipher::encrypt claim
+hosts.rs Cipher for ToyCipher::name claim
+hosts.rs Cipher for ToyCipher::set claim
+hosts.rs CipherHost for OfPort<T>::decrypt claim
+hosts.rs CipherHost for OfPort<T>::encrypt claim
+hosts.rs CipherHost for OfPort<T>::name claim
+hosts.rs CipherHost for OfPort<T>::rekey claim
+hosts.rs CipherHost for OfPort<T>::set claim
+hosts.rs CipherHost::decrypt claim
+hosts.rs CipherHost::encrypt claim
+hosts.rs CipherHost::name claim
+hosts.rs CipherHost::rekey claim
+hosts.rs CipherHost::set claim
+hosts.rs CryptoResolver for ToPort<T>::resolve_cipher claim
+hosts.rs CryptoResolver for ToPort<T>::resolve_dh claim
+hosts.rs CryptoResolver for ToPort<T>::resolve_hash claim
+hosts.rs CryptoResolver for ToPort<T>::resolve_rng claim
+hosts.rs Dh for ToPort<T>::dh claim
+hosts.rs Dh for ToPort<T>::dh_len claim
+hosts.rs Dh for ToPort<T>::generate claim
+hosts.rs Dh for ToPort<T>::name claim
+hosts.rs Dh for ToPort<T>::priv_len claim
+hosts.rs Dh for ToPort<T>::privkey claim
+hosts.rs Dh for ToPort<T>::pub_len claim
+hosts.rs Dh for ToPort<T>::pubkey claim
+hosts.rs Dh for ToPort<T>::set claim
+hosts.rs Dh for ToyDh::dh claim
+hosts.rs Dh for ToyDh::dh_len claim
+hosts.rs Dh for ToyDh::generate claim
+hosts.rs Dh for ToyDh::name claim
+hosts.rs Dh for ToyDh::priv_len claim
+hosts.rs Dh for ToyDh::privkey claim
+hosts.rs Dh for ToyDh::pub_len claim
+hosts.rs Dh for ToyDh::pubkey claim
+hosts.rs Dh for ToyDh::set claim
+hosts.rs DhHost for OfPort<T>::dh claim
+hosts.rs DhHost for OfPort<T>::dh_len claim
+hosts.rs DhHost for OfPort<T>::generate claim
+hosts.rs DhHost for OfPort<T>::name claim
+hosts.rs DhHost for OfPort<T>::priv_len claim
+hosts.rs DhHost for OfPort<T>::privkey claim
+hosts.rs DhHost for OfPort<T>::pub_len claim
+hosts.rs DhHost for OfPort<T>::pubkey claim
+hosts.rs DhHost for OfPort<T>::set claim
+hosts.rs DhHost::dh claim
+hosts.rs DhHost::dh_len claim
+hosts.rs DhHost::generate claim
+hosts.rs DhHost::name claim
+hosts.rs DhHost::priv_len claim
+hosts.rs DhHost::privkey claim
+hosts.rs DhHost::pub_len claim
+hosts.rs DhHost::pubkey claim
+hosts.rs DhHost::set claim
+hosts.rs Hash for ToPort<T>::block_len claim
+hosts.rs Hash for ToPort<T>::hash_len claim
+hosts.rs Hash for ToPort<T>::hkdf claim
+hosts.rs Hash for ToPort<T>::hmac claim
+hosts.rs Hash for ToPort<T>::input claim
+hosts.rs Hash for ToPort<T>::name claim
+hosts.rs Hash for ToPort<T>::reset claim
+hosts.rs Hash for ToPort<T>::result claim
+hosts.rs Hash for ToyHash::block_len claim
+hosts.rs Hash for ToyHash::hash_len claim
+hosts.rs Hash for ToyHash::input claim
+hosts.rs Hash for ToyHash::name claim
+hosts.rs Hash for ToyHash::reset claim
+hosts.rs Hash for ToyHash::result claim
+hosts.rs HashHost for OfPort<T>::block_len claim
+hosts.rs HashHost for OfPort<T>::hash_len claim
+hosts.rs HashHost for OfPort<T>::hkdf claim
+hosts.rs HashHost for OfPort<T>::hmac claim
+hosts.rs HashHost for OfPort<T>::input claim
+hosts.rs HashHost for OfPort<T>::name claim
+hosts.rs HashHost for OfPort<T>::reset claim
+hosts.rs HashHost for OfPort<T>::result claim
+hosts.rs HashHost::block_len claim
+hosts.rs HashHost::hash_len claim
+hosts.rs HashHost::hkdf claim
+hosts.rs HashHost::hmac claim
+hosts.rs HashHost::input claim
+hosts.rs HashHost::name claim
+hosts.rs HashHost::reset claim
+hosts.rs HashHost::result claim
+hosts.rs Random for ToPort<T>::try_fill_bytes claim
+hosts.rs RandomHost for OfPort<T>::fill claim
+hosts.rs RandomHost for ToyRandom::fill claim
+hosts.rs RandomHost::fill claim
+hosts.rs ResolverHost for ToyResolver::resolve_cipher claim
+hosts.rs ResolverHost for ToyResolver::resolve_dh claim
+hosts.rs ResolverHost for ToyResolver::resolve_hash claim
+hosts.rs ResolverHost for ToyResolver::resolve_rng claim
+hosts.rs ResolverHost::resolve_cipher claim
+hosts.rs ResolverHost::resolve_dh claim
+hosts.rs ResolverHost::resolve_hash claim
+hosts.rs ResolverHost::resolve_rng claim
+hosts.rs ToyResolver::licence claim
+hosts.rs resolver_gives claim
+hosts.rs resolver_sendable claim
+hosts.rs sendable claim
+hosts.rs toy_first_message claim
+hosts.rs toy_session claim
+published.rs theorem_stated claim

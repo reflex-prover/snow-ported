@@ -1,0 +1,27 @@
+[package]
+name = "snow-reflex-diff"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "diff"
+path = "diff.rs"
+
+[[bin]]
+name = "recovery"
+path = "recovery.rs"
+
+[dependencies]
+snow = { path = "../../third_party/snow", features = ["ring-resolver", "use-blake3", "use-xchacha20poly1305"] }
+# for recovery.rs: upstream's main when this was written, and the release that GHSA-hxgq-9wwm-g797 is about
+snow_head = { package = "snow", git = "https://github.com/mcginty/snow", rev = "b202ffcf26c9b8c64fd67f75a8897f4b29af365a" }
+snow_0_10_0 = { package = "snow", git = "https://github.com/mcginty/snow", rev = "4bb43f50370bdb3e8b1b57814ac662864db2704f" }
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace]
