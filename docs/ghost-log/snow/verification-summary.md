@@ -43,7 +43,7 @@ The full list is in [spec.md](spec.md), "Assumptions and omissions".
 
 ## Results
 
-Run on 2026-12-27 with Verus 0.2026.12.20.7c69201. The logs are in [evidence/](evidence/). Everything ran on commit `SQUASHED` of this repository;
+Run on 2026-12-27 with Verus 0.2026.12.20.7c69201. The logs are in [evidence/](evidence/). Everything ran on commit `46b8b04` of this repository;
 the next one adds the logs and this section.
 
 - `check.sh`: 684 verified, 0 errors; no trusted items. `surface.py`: 163 functions of the port, 56 of them exported and each stated a second time; as many again in

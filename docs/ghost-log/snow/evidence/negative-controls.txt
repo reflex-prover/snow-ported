@@ -3,8 +3,8 @@ Verus
   Profile: release
   Platform: linux_x86_64
   Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
-reflex 39609c76bc251fdcc62a11132c87980fc9d476d7
-case 94bd1959d1f4b79f29e06642072476e792b0d2b0
+reflex 7e8ac9a8f35810deba3b724d3d12095b7fb0dfa6
+case 46b8b049b7896ad64d59a43aae3d2766670d7e63
 
 === an encryption is made with no record
 (verified only ports::snow::journal)
@@ -14,6 +14,15 @@ case 94bd1959d1f4b79f29e06642072476e792b0d2b0
 +
 exit 1
 note: verifying module ports::snow::journal
+
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/journal.rs:370:1
+    |
+370 | / pub fn encrypt(
+371 | |     cipher: &Box<dyn Cipher>, nonce: u64, authtext: &[u8], plaintext: &[u8], out: &mut [u8],
+372 | |     Tracked(j): Tracked<&mut Journal>, Ghost(at): Ghost<At>, Ghost(x): Ghost<Seal>,
+373 | | ) -> (r: usize)
+    | |______________^
 
 error: precondition not satisfied
    --> cases/snow-ported/src/ports/snow/journal.rs:386:13
@@ -35,15 +44,6 @@ error: precondition not satisfied
 387 |     proof { j.is_made(at, x); }
     |             ^^^^^^^^^^^^^^^^
 
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/journal.rs:370:1
-    |
-370 | / pub fn encrypt(
-371 | |     cipher: &Box<dyn Cipher>, nonce: u64, authtext: &[u8], plaintext: &[u8], out: &mut [u8],
-372 | |     Tracked(j): Tracked<&mut Journal>, Ghost(at): Ghost<At>, Ghost(x): Ghost<Seal>,
-373 | | ) -> (r: usize)
-    | |______________^
-
 verification results:: 15 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 2 previous errors
 
@@ -58,14 +58,14 @@ error: aborting due to 2 previous errors
 exit 1
 note: verifying module ports::snow::journal
 
-error: precondition not satisfied
-   --> cases/snow-ported/src/ports/snow/journal.rs:388:13
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/journal.rs:370:1
     |
-272 |             self.ledger@ == deeds(self.setup(), self.log@),
-    |             ---------------------------------------------- failed precondition
-...
-388 |     proof { j.is_made(at, x); }
-    |             ^^^^^^^^^^^^^^^^
+370 | / pub fn encrypt(
+371 | |     cipher: &Box<dyn Cipher>, nonce: u64, authtext: &[u8], plaintext: &[u8], out: &mut [u8],
+372 | |     Tracked(j): Tracked<&mut Journal>, Ghost(at): Ghost<At>, Ghost(x): Ghost<Seal>,
+373 | | ) -> (r: usize)
+    | |______________^
 
 error: postcondition not satisfied
    --> cases/snow-ported/src/ports/snow/journal.rs:381:9
@@ -76,14 +76,14 @@ error: postcondition not satisfied
 389 |     r
     |     - at the end of the function body
 
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/journal.rs:370:1
+error: precondition not satisfied
+   --> cases/snow-ported/src/ports/snow/journal.rs:388:13
     |
-370 | / pub fn encrypt(
-371 | |     cipher: &Box<dyn Cipher>, nonce: u64, authtext: &[u8], plaintext: &[u8], out: &mut [u8],
-372 | |     Tracked(j): Tracked<&mut Journal>, Ghost(at): Ghost<At>, Ghost(x): Ghost<Seal>,
-373 | | ) -> (r: usize)
-    | |______________^
+272 |             self.ledger@ == deeds(self.setup(), self.log@),
+    |             ---------------------------------------------- failed precondition
+...
+388 |     proof { j.is_made(at, x); }
+    |             ^^^^^^^^^^^^^^^^
 
 verification results:: 15 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 2 previous errors
@@ -105,6 +105,16 @@ note: function body check: not all errors may have been reported; rerun with a h
 234 |     proof fn note(tracked &mut self, old0: Journal, e: Event, made: Seq<Seal>, x: Seal)
     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+note: recommendation not met
+   --> cases/snow-ported/src/ports/snow/journal.rs:248:16
+    |
+248 |         assert(all[n] == made.push(x)[n]);
+    |                ^^^^^^
+    |
+   --> seq.rs:980:12
+    |
+    = note: recommendation not met
+
 error: assertion failed
    --> cases/snow-ported/src/ports/snow/journal.rs:248:16
     |
@@ -116,16 +126,6 @@ error: assertion failed
     |
 252 |         assert(perm.sends[n] == m);
     |                ^^^^^^^^^^^^^^^^^^ assertion failed
-
-note: recommendation not met
-   --> cases/snow-ported/src/ports/snow/journal.rs:248:16
-    |
-248 |         assert(all[n] == made.push(x)[n]);
-    |                ^^^^^^
-    |
-   --> seq.rs:980:12
-    |
-    = note: recommendation not met
 
 verification results:: 15 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 2 previous errors
@@ -250,6 +250,12 @@ error: aborting due to 1 previous error
 exit 1
 note: verifying module ports::snow::journal
 
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/journal.rs:393:1
+    |
+393 | pub fn rekey(cipher: &mut Box<dyn Cipher>, Tracked(j): Tracked<&mut Journal>, Ghost(at): Ghost<At>, Ghost(k): Ghost<Key>)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 error: precondition not satisfied
    --> cases/snow-ported/src/ports/snow/journal.rs:404:5
     |
@@ -269,12 +275,6 @@ error: precondition not satisfied
 ...
 405 |     proof { j.is_made(at, rekey_seal(k)); }
     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/journal.rs:393:1
-    |
-393 | pub fn rekey(cipher: &mut Box<dyn Cipher>, Tracked(j): Tracked<&mut Journal>, Ghost(at): Ghost<At>, Ghost(k): Ghost<Key>)
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 verification results:: 15 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 2 previous errors
@@ -709,6 +709,18 @@ error: aborting due to 1 previous error
 exit 1
 note: verifying module ports::snow::transportstate
 
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/transportstate.rs:127:5
+    |
+127 | /     pub fn write_message_with_additional_data(
+128 | |         &mut self,
+129 | |         authtext: &[u8],
+130 | |         plaintext: &[u8],
+131 | |         message: &mut [u8],
+132 | |         Tracked(j): Tracked<&mut Journal>,
+133 | |     ) -> (r: Result<usize, Error>)
+    | |_________________________________^
+
 error: precondition not satisfied
    --> cases/snow-ported/src/ports/snow/transportstate.rs:154:44
     |
@@ -734,18 +746,6 @@ error: precondition not satisfied
  75 | |                 &&& cipher_of(old(self).cipher, old(j).setup())
  76 | |             },
     | |_____________- failed precondition
-
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/transportstate.rs:127:5
-    |
-127 | /     pub fn write_message_with_additional_data(
-128 | |         &mut self,
-129 | |         authtext: &[u8],
-130 | |         plaintext: &[u8],
-131 | |         message: &mut [u8],
-132 | |         Tracked(j): Tracked<&mut Journal>,
-133 | |     ) -> (r: Result<usize, Error>)
-    | |_________________________________^
 
 verification results:: 15 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 2 previous errors
@@ -1165,6 +1165,8 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
 
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_s
+
 error: precondition not satisfied
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1201:25
      |
@@ -1173,8 +1175,6 @@ error: precondition not satisfied
 ...
 1201 | ...       proof { self.write_done(y0, j, j0, payload@, message@, res); self.still_settled(y0, *old(self), c, s, j.state()); }
      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_s
 
 note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
@@ -1238,8 +1238,6 @@ error: precondition not satisfied
  165 | ...self.c()), self.s().phase is Handshake, my_turn(self.c(), self.s()), !finished(self.c(), self.s()),
      |                                            --------------------------- failed precondition
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::placed
-
 error: precondition not satisfied
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1313:9
      |
@@ -1265,6 +1263,8 @@ note: function body check: not all errors may have been reported; rerun with a h
      |
 1221 |     fn _write_message(&mut self, payload: &[u8], message: &mut [u8], Tracked(j): Tracked<&mut Journal>) -> (r: Result<usize, Error>)
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::placed
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_done
 
@@ -1705,9 +1705,9 @@ note: verifying module ports::snow::handshakestate
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_read_message
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::new
-
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_write_message
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::new
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::placed
 
@@ -1736,6 +1736,8 @@ error: precondition not satisfied
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
 
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
+
 error: precondition not satisfied
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1695:17
      |
@@ -1750,8 +1752,6 @@ error: precondition not satisfied
 ...
 1695 |           proof { self.reads(*old(self), y2, m, payload@, payload_len); }
      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_s
 
@@ -2180,9 +2180,9 @@ note: verifying module ports::snow::handshakestate
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_read_message
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::new
-
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_write_message
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::new
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::placed
 
@@ -2210,8 +2210,6 @@ note: function body check: not all errors may have been reported; rerun with a h
 1050 | |         Ghost(at): Ghost<HandshakeState>, Ghost(m): Ghost<Writing>, Ghost(i): Ghost<int>, Ghost(d): Ghost<Draw>,
 1051 | |     ) -> (r: (Result<usize, Error>, Ghost<Draw>))
      | |________________________________________________^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
 
 note: recommendation not met
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1053:118
@@ -2252,6 +2250,8 @@ error: precondition not satisfied
 ...
 1102 | ...   proof { self.busied(y0, at, c, w.s, m.at(i + 1, d2).s, last_of(m.ts(), i), noise::Token::E); }
      |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_s
 
@@ -2324,6 +2324,8 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
 
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
+
 note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1048:5
      |
@@ -2370,8 +2372,6 @@ error: precondition not satisfied
 ...
 1100 | ...   proof { self.busied(y0, at, c, w.s, m.at(i + 1, d2).s, last_of(m.ts(), i), noise::Token::E); }
      |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_s
 
@@ -2434,13 +2434,13 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_message
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_s
-
 note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1467:5
      |
 1467 |     fn read_e<'a>(&mut self, ptr: &'a [u8], pub_len: usize, Ghost(at): Ghost<HandshakeState>, Ghost(m): Ghost<Reading>, Ghost(i): Ghost<int>) -> (r: Result<&'a [u8], Error>)
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_s
 
 note: recommendation not met
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1468:105
@@ -2681,8 +2681,6 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
-
 note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1048:5
      |
@@ -2691,6 +2689,8 @@ note: function body check: not all errors may have been reported; rerun with a h
 1050 | |         Ghost(at): Ghost<HandshakeState>, Ghost(m): Ghost<Writing>, Ghost(i): Ghost<int>, Ghost(d): Ghost<Draw>,
 1051 | |     ) -> (r: (Result<usize, Error>, Ghost<Draw>))
      | |________________________________________________^
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
 
 note: recommendation not met
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1053:118
@@ -3120,6 +3120,8 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_e
 
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
+
 error: precondition not satisfied
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1683:17
      |
@@ -3128,8 +3130,6 @@ error: precondition not satisfied
 ...
 1683 |         proof { self.learned(y0, *old(self), c, s0, w.s, x); }
      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
 
@@ -3406,25 +3406,27 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_e
 
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_message
+
 error: invariant not satisfied at end of loop body
    --> cases/snow-ported/src/ports/snow/handshakestate.rs:827:21
     |
 827 |                     symmetricstate.stands(c, if i == 0 { s2 } else { s3 }), symmetricstate.cipherstate == cipherstate,
     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_message
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_s
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::tokens_done
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_done
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_e
 
 error: invariant not satisfied at end of loop body
    --> cases/snow-ported/src/ports/snow/handshakestate.rs:828:21
     |
 828 |                     spent(symmetricstate.hasher.data(), last_hashed(c, if i == 0 { s2 } else { s3 })), i > 0 ==> c.rs is Some,
     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_s
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::tokens_done
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_done
 
 note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
    --> cases/snow-ported/src/ports/snow/handshakestate.rs:730:5
@@ -3437,8 +3439,6 @@ note: function body check: not all errors may have been reported; rerun with a h
 744 | |         Tracked(j): Tracked<&mut Journal>,
 745 | |     ) -> (r: Result<HandshakeState, Error>)
     | |__________________________________________^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_e
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
 
@@ -3820,6 +3820,18 @@ error: aborting due to 2 previous errors
 exit 1
 note: verifying module ports::snow::transportstate
 
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/transportstate.rs:127:5
+    |
+127 | /     pub fn write_message_with_additional_data(
+128 | |         &mut self,
+129 | |         authtext: &[u8],
+130 | |         plaintext: &[u8],
+131 | |         message: &mut [u8],
+132 | |         Tracked(j): Tracked<&mut Journal>,
+133 | |     ) -> (r: Result<usize, Error>)
+    | |_________________________________^
+
 error: precondition not satisfied
    --> cases/snow-ported/src/ports/snow/transportstate.rs:145:21
     |
@@ -3842,18 +3854,6 @@ error: precondition not satisfied
  42 |         forall|x: Refusal| !#[trigger] no_send(old(j).setup(), old(j).state(), nonce, payload, room, x),
     |         ----------------------------------------------------------------------------------------------- failed precondition
 
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/transportstate.rs:127:5
-    |
-127 | /     pub fn write_message_with_additional_data(
-128 | |         &mut self,
-129 | |         authtext: &[u8],
-130 | |         plaintext: &[u8],
-131 | |         message: &mut [u8],
-132 | |         Tracked(j): Tracked<&mut Journal>,
-133 | |     ) -> (r: Result<usize, Error>)
-    | |_________________________________^
-
 verification results:: 15 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 2 previous errors
 
@@ -3868,6 +3868,18 @@ error: aborting due to 2 previous errors
 +        if
 exit 1
 note: verifying module ports::snow::stateless_transportstate
+
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/stateless_transportstate.rs:125:5
+    |
+125 | /     pub fn write_message_with_additional_data(
+126 | |         &self,
+127 | |         nonce: u64,
+128 | |         authtext: &[u8],
+...   |
+131 | |         Tracked(j): Tracked<&mut Journal>,
+132 | |     ) -> (r: Result<usize, Error>)
+    | |_________________________________^
 
 error: precondition not satisfied
    --> cases/snow-ported/src/ports/snow/stateless_transportstate.rs:144:21
@@ -3891,18 +3903,6 @@ error: precondition not satisfied
  42 |         forall|x: Refusal| !#[trigger] no_send(old(j).setup(), old(j).state(), nonce, payload, room, x),
     |         ----------------------------------------------------------------------------------------------- failed precondition
 
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/stateless_transportstate.rs:125:5
-    |
-125 | /     pub fn write_message_with_additional_data(
-126 | |         &self,
-127 | |         nonce: u64,
-128 | |         authtext: &[u8],
-...   |
-131 | |         Tracked(j): Tracked<&mut Journal>,
-132 | |     ) -> (r: Result<usize, Error>)
-    | |_________________________________^
-
 verification results:: 12 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 2 previous errors
 
@@ -3918,9 +3918,9 @@ error: aborting due to 2 previous errors
 exit 1
 note: verifying module ports::snow::handshakestate
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_write_message
-
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_read_message
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_write_message
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::new
 
@@ -4140,6 +4140,12 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::new
 
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1815:5
+     |
+1815 |     fn restore(&mut self, checkpoint: HandshakeCheckpoint, Ghost(at): Ghost<HandshakeState>, Ghost(c): Ghost<Setup>, Ghost(s): Ghost<State>) //...
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 error: postcondition not satisfied
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1820:13
      |
@@ -4157,12 +4163,6 @@ error: postcondition not satisfied
 ...
 1820 |             self.stands(c, s), self.unchanged(at, s), self.e == old(self).e, self.rng == old(self).rng,
      |                                ^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
-
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1815:5
-     |
-1815 |     fn restore(&mut self, checkpoint: HandshakeCheckpoint, Ghost(at): Ghost<HandshakeState>, Ghost(c): Ghost<Setup>, Ghost(s): Ghost<State>) //...
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::placed
 
@@ -4421,13 +4421,13 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_e
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
-
 error: possible arithmetic underflow/overflow
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1581:17
      |
 1581 |                 self.pattern_position += 1;
      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
 
 error: precondition not satisfied
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1583:17
@@ -4956,14 +4956,6 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::placed
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_done
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_e
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_message
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_s
-
 error: precondition not satisfied
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1615:17
      |
@@ -4974,6 +4966,14 @@ error: precondition not satisfied
      |
   58 |             self.message.len() <= maxmsglen(),
      |             --------------------------------- failed precondition
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_done
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_e
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_message
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_s
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::tokens_done
 
@@ -5031,6 +5031,18 @@ error: aborting due to 1 previous error
 exit 1
 note: verifying module ports::snow::transportstate
 
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/transportstate.rs:127:5
+    |
+127 | /     pub fn write_message_with_additional_data(
+128 | |         &mut self,
+129 | |         authtext: &[u8],
+130 | |         plaintext: &[u8],
+131 | |         message: &mut [u8],
+132 | |         Tracked(j): Tracked<&mut Journal>,
+133 | |     ) -> (r: Result<usize, Error>)
+    | |_________________________________^
+
 error: precondition not satisfied
    --> cases/snow-ported/src/ports/snow/transportstate.rs:154:44
     |
@@ -5052,18 +5064,6 @@ error: precondition not satisfied
     |
  65 |         forall|x: Refusal| !#[trigger] no_send(j0.setup(), j0.state(), nonce, payload, room, x),
     |         --------------------------------------------------------------------------------------- failed precondition
-
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/transportstate.rs:127:5
-    |
-127 | /     pub fn write_message_with_additional_data(
-128 | |         &mut self,
-129 | |         authtext: &[u8],
-130 | |         plaintext: &[u8],
-131 | |         message: &mut [u8],
-132 | |         Tracked(j): Tracked<&mut Journal>,
-133 | |     ) -> (r: Result<usize, Error>)
-    | |_________________________________^
 
 verification results:: 15 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 2 previous errors
@@ -5296,9 +5296,9 @@ error: aborting due to 1 previous error
 exit 1
 note: verifying module ports::snow::drive
 
-note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::call_stateless
-
 note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::call_handshake
+
+note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::call_stateless
 
 note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::call_transport
 
@@ -5308,8 +5308,6 @@ note: verifying module ports::snow::drive, function snow_harness::ports::snow::d
 
 note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::rekey_stateless
 
-note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::rekey_transport
-
 error: precondition not satisfied
    --> cases/snow-ported/src/ports/snow/drive.rs:500:21
     |
@@ -5318,6 +5316,8 @@ error: precondition not satisfied
 ...
 500 |             proof { gained_one(*j, j0, j.last()); }
     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::rekey_transport
 
 verification results:: 30 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 1 previous error
@@ -5381,9 +5381,9 @@ error: aborting due to 1 previous error
 exit 1
 note: verifying module ports::snow::drive
 
-note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::call_handshake
-
 note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::call_stateless
+
+note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::call_handshake
 
 note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::call_transport
 
@@ -5391,13 +5391,13 @@ note: verifying module ports::snow::drive, function snow_harness::ports::snow::d
 
 note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::operate
 
+note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::rekey_stateless
+
 error: invariant not satisfied before loop
    --> cases/snow-ported/src/ports/snow/drive.rs:933:38
     |
 933 |             ops@.len() <= all.len(), forall|i: int| 0 <= i < ops@.len() ==> #[trigger] ops@[i] == all[all.len() - 1 - i],
     |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::rekey_stateless
 
 note: verifying module ports::snow::drive, function snow_harness::ports::snow::drive::rekey_transport
 
@@ -6646,10 +6646,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
 
 verification results:: 682 verified, 2 errors
 error: aborting due to 4 previous errors
@@ -6837,6 +6837,58 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::new
 
+error: invariant not satisfied at end of loop body
+    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1397:17
+     |
+1397 |                 forall|k: int| from <= k < i ==> lacking(c, s, #[trigger] ts[k]) is None,
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::placed
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_done
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_e
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_message
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_s
+
+error: precondition not satisfied
+    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1648:33
+     |
+ 573 |             from.mid(c, s), from.kept(old, s0), self.symmetricstate.stands(c, n),
+     |                                                 -------------------------------- failed precondition
+...
+1648 |                         proof { self.learned(y0, *old(self), c, s0, w.s, m.at(i + 1).s); }
+     |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: precondition not satisfied
+    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1649:33
+     |
+ 158 | ...   from.busy(old, c, s, before), spent(self.symmetricstate.hasher.data(), last_input(c, n, t)), n.e is None ==> s.e is None && ...
+     |                                     ------------------------------------------------------------- failed precondition
+...
+1649 | ...               proof { self.busied(y0, *old(self), c, w.s, m.at(i + 1).s, last_of(ts, i as int), ts[i as int]); }
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1621:9
+     |
+1621 |         while i < self.message_patterns[self.pattern_position].len() // [port, T2]
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::tokens_done
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_done
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_e
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_s
+
 note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1262:9
      |
@@ -6860,58 +6912,6 @@ error: precondition not satisfied
 ...
 1293 | ...               proof { self.busied(y0, *old(self), c, w.s, m.at(i + 1, d).s, last_of(ts, i as int), ts[i as int]); }
      |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-error: invariant not satisfied at end of loop body
-    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1397:17
-     |
-1397 |                 forall|k: int| from <= k < i ==> lacking(c, s, #[trigger] ts[k]) is None,
-     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::placed
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_done
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_e
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_message
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_s
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::tokens_done
-
-error: precondition not satisfied
-    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1648:33
-     |
- 573 |             from.mid(c, s), from.kept(old, s0), self.symmetricstate.stands(c, n),
-     |                                                 -------------------------------- failed precondition
-...
-1648 |                         proof { self.learned(y0, *old(self), c, s0, w.s, m.at(i + 1).s); }
-     |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_done
-
-error: precondition not satisfied
-    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1649:33
-     |
- 158 | ...   from.busy(old, c, s, before), spent(self.symmetricstate.hasher.data(), last_input(c, n, t)), n.e is None ==> s.e is None && ...
-     |                                     ------------------------------------------------------------- failed precondition
-...
-1649 | ...               proof { self.busied(y0, *old(self), c, w.s, m.at(i + 1).s, last_of(ts, i as int), ts[i as int]); }
-     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1621:9
-     |
-1621 |         while i < self.message_patterns[self.pattern_position].len() // [port, T2]
-     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_e
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_s
 
 note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
@@ -7054,6 +7054,18 @@ error: postcondition not satisfied
 327 |         s.channels is Some, has_channel(t.cipherstates.0, c, Some(s.channels.unwrap().0)), has_channel(t.cipherstates.1, c, Some(s.channels.unwrap().1)),
     |                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
 
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/transportstate.rs:128:5
+    |
+128 | /     pub fn write_message_with_additional_data(
+129 | |         &mut self,
+130 | |         authtext: &[u8],
+131 | |         plaintext: &[u8],
+132 | |         message: &mut [u8],
+133 | |         Tracked(j): Tracked<&mut Journal>,
+134 | |     ) -> (r: Result<usize, Error>)
+    | |_________________________________^
+
 error: precondition not satisfied
    --> cases/snow-ported/src/ports/snow/transportstate.rs:155:44
     |
@@ -7081,27 +7093,16 @@ error: precondition not satisfied
     | |_____________- failed precondition
 
 note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/transportstate.rs:128:5
+   --> cases/snow-ported/src/ports/snow/transportstate.rs:204:5
     |
-128 | /     pub fn write_message_with_additional_data(
-129 | |         &mut self,
-130 | |         authtext: &[u8],
-131 | |         plaintext: &[u8],
-132 | |         message: &mut [u8],
-133 | |         Tracked(j): Tracked<&mut Journal>,
-134 | |     ) -> (r: Result<usize, Error>)
+204 | /     pub fn read_message_with_additional_data(
+205 | |         &mut self,
+206 | |         authtext: &[u8],
+207 | |         plaintext: &[u8],
+208 | |         payload: &mut [u8],
+209 | |         Tracked(j): Tracked<&mut Journal>,
+210 | |     ) -> (r: Result<usize, Error>)
     | |_________________________________^
-
-error: precondition not satisfied
-   --> cases/snow-ported/src/ports/snow/transportstate.rs:234:30
-    |
-234 |                 if r is Ok { plain(j, call(got, Answer::Octets(payload@.take(r->Ok_0 as int)))); }
-    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    |
-   ::: cases/snow-ported/src/ports/snow/transport_proof.rs:124:23
-    |
-124 | ...   old(j).inv(), can(old(j).setup(), old(j).state(), e), e.draw is Not, standard(old(j).setup()), holds(old(j).setup(), old(j).s...
-    |                     -------------------------------------- failed precondition
 
 error: postcondition not satisfied
    --> cases/snow-ported/src/ports/snow/transportstate.rs:215:13
@@ -7119,17 +7120,16 @@ error: postcondition not satisfied
 238 | | ...   }
     | |_______- at the end of the function body
 
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/transportstate.rs:204:5
+error: precondition not satisfied
+   --> cases/snow-ported/src/ports/snow/transportstate.rs:234:30
     |
-204 | /     pub fn read_message_with_additional_data(
-205 | |         &mut self,
-206 | |         authtext: &[u8],
-207 | |         plaintext: &[u8],
-208 | |         payload: &mut [u8],
-209 | |         Tracked(j): Tracked<&mut Journal>,
-210 | |     ) -> (r: Result<usize, Error>)
-    | |_________________________________^
+234 |                 if r is Ok { plain(j, call(got, Answer::Octets(payload@.take(r->Ok_0 as int)))); }
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+   ::: cases/snow-ported/src/ports/snow/transport_proof.rs:124:23
+    |
+124 | ...   old(j).inv(), can(old(j).setup(), old(j).state(), e), e.draw is Not, standard(old(j).setup()), holds(old(j).setup(), old(j).s...
+    |                     -------------------------------------- failed precondition
 
 error: postcondition not satisfied
    --> cases/snow-ported/src/ports/snow/transportstate.rs:344:17
@@ -7286,16 +7286,17 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_payload
 
-error: precondition not satisfied
-    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1089:13
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_s
+
+note: recommendation not met
+    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1053:118
      |
-1089 |             m.e_written(y1, *j, i, p, t0);
-     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1053 |             old(self).writing(at, m, *old(j), i, d, old(message)@.take(byte_index as int), false), i < m.ts().len(), m.ts()[i] is E,
+     |                                                                                                                      ^^^^^^^^^
      |
-    ::: cases/snow-ported/src/ports/snow/write_proof.rs:240:13
+    --> seq.rs:980:12
      |
- 240 |             j.ready(if self.c().fixed_e is None { Draw::Pair(p) } else { Draw::Not }), j.as_before(self.j0),
-     |             ------------------------------------------------------------------------- failed precondition
+     = note: recommendation not met
 
 note: recommendation not met
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1067:36
@@ -7313,17 +7314,16 @@ note: recommendation not met: value may be out of range of the target type (use 
 1077 |             let key = vec![self.pattern_position as u8; self.e.inner.priv_len()];
      |                            ^^^^^^^^^^^^^^^^^^^^^
 
-note: recommendation not met
-    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1053:118
+error: precondition not satisfied
+    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1089:13
      |
-1053 |             old(self).writing(at, m, *old(j), i, d, old(message)@.take(byte_index as int), false), i < m.ts().len(), m.ts()[i] is E,
-     |                                                                                                                      ^^^^^^^^^
+1089 |             m.e_written(y1, *j, i, p, t0);
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
      |
-    --> seq.rs:980:12
+    ::: cases/snow-ported/src/ports/snow/write_proof.rs:240:13
      |
-     = note: recommendation not met
-
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_s
+ 240 |             j.ready(if self.c().fixed_e is None { Draw::Pair(p) } else { Draw::Not }), j.as_before(self.j0),
+     |             ------------------------------------------------------------------------- failed precondition
 
 note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
@@ -7375,6 +7375,18 @@ error: aborting due to 1 previous error
 exit 1
 note: verifying module ports::snow::transportstate
 
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/transportstate.rs:127:5
+    |
+127 | /     pub fn write_message_with_additional_data(
+128 | |         &mut self,
+129 | |         authtext: &[u8],
+130 | |         plaintext: &[u8],
+131 | |         message: &mut [u8],
+132 | |         Tracked(j): Tracked<&mut Journal>,
+133 | |     ) -> (r: Result<usize, Error>)
+    | |_________________________________^
+
 error: precondition not satisfied
    --> cases/snow-ported/src/ports/snow/transportstate.rs:158:44
     |
@@ -7400,18 +7412,6 @@ error: precondition not satisfied
  75 | |                 &&& cipher_of(old(self).cipher, old(j).setup())
  76 | |             },
     | |_____________- failed precondition
-
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/transportstate.rs:127:5
-    |
-127 | /     pub fn write_message_with_additional_data(
-128 | |         &mut self,
-129 | |         authtext: &[u8],
-130 | |         plaintext: &[u8],
-131 | |         message: &mut [u8],
-132 | |         Tracked(j): Tracked<&mut Journal>,
-133 | |     ) -> (r: Result<usize, Error>)
-    | |_________________________________^
 
 verification results:: 15 verified, 1 errors (partial verification with `--verify-*`)
 error: aborting due to 2 previous errors
@@ -7985,10 +7985,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
 
 verification results:: 679 verified, 5 errors
 error: aborting due to 7 previous errors
@@ -8048,18 +8048,6 @@ error: postcondition not satisfied
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |                                                                              ^^^^^^^^^^^^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
 503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
@@ -8070,6 +8058,18 @@ note:   trigger 1 of 1:
     |
 503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
     |                                                                 ^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |                                                                              ^^^^^^^^^^^^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -8172,18 +8172,6 @@ error: postcondition not satisfied
     |     ---------------------------------------------------------- at the end of the function body
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |                                                                              ^^^^^^^^^^^^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
 503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
@@ -8194,6 +8182,18 @@ note:   trigger 1 of 1:
     |
 503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
     |                                                                 ^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |                                                                              ^^^^^^^^^^^^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -8268,30 +8268,6 @@ error: postcondition not satisfied
     | |______________________________________________________________________________________________________________^ failed this postcondition
 
 error: postcondition not satisfied
-   --> cases/snow-ported/src/ports/snow/contracts.rs:488:115
-    |
-488 |         old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, wrote_only(*h, *old(h), j.last().draw),
-    |                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
-...
-513 |     r
-    |     - at the end of the function body
-
-error: postcondition not satisfied
-   --> cases/snow-ported/src/ports/snow/contracts.rs:486:9
-    |
-486 |         r is Err ==> j.state() == old(j).state() && left_alone(*h, *old(h), old(j).state()),
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
-...
-513 |     r
-    |     - at the end of the function body
-
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/contracts.rs:476:1
-    |
-476 | pub fn write_message(h: &mut HandshakeState, payload: &[u8], message: &mut [u8], Tracked(j): Tracked<&mut Journal>) -> (r: Result<usize, Error>)
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-error: postcondition not satisfied
    --> cases/snow-ported/src/ports/snow/contracts.rs:524:9
     |
 524 |         r is Err ==> j.state() == old(j).state() && left_alone(*h, *old(h), old(j).state()),
@@ -8314,6 +8290,30 @@ note: function body check: not all errors may have been reported; rerun with a h
     |
 517 | pub fn read_message(h: &mut HandshakeState, message: &[u8], payload: &mut [u8], Tracked(j): Tracked<&mut Journal>) -> (r: Result<usize, Error>)
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: postcondition not satisfied
+   --> cases/snow-ported/src/ports/snow/contracts.rs:488:115
+    |
+488 |         old(j).state().pos + 1 < old(j).setup().pattern.messages.len() ==> h.cipherstates == old(h).cipherstates, wrote_only(*h, *old(h), j.last().draw),
+    |                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+513 |     r
+    |     - at the end of the function body
+
+error: postcondition not satisfied
+   --> cases/snow-ported/src/ports/snow/contracts.rs:486:9
+    |
+486 |         r is Err ==> j.state() == old(j).state() && left_alone(*h, *old(h), old(j).state()),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+513 |     r
+    |     - at the end of the function body
+
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/contracts.rs:476:1
+    |
+476 | pub fn write_message(h: &mut HandshakeState, payload: &[u8], message: &mut [u8], Tracked(j): Tracked<&mut Journal>) -> (r: Result<usize, Error>)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 error: postcondition not satisfied
     --> cases/snow-ported/src/ports/snow/handshakestate.rs:1562:13
@@ -9596,9 +9596,9 @@ error: aborting due to 1 previous error
 exit 1
 note: verifying module ports::snow::contracts
 
-note: verifying module ports::snow::contracts, function snow_harness::ports::snow::contracts::write_message
-
 note: verifying module ports::snow::contracts, function snow_harness::ports::snow::contracts::read_message
+
+note: verifying module ports::snow::contracts, function snow_harness::ports::snow::contracts::write_message
 
 error: postcondition not satisfied
    --> cases/snow-ported/src/ports/snow/contracts.rs:670:70
@@ -9785,18 +9785,6 @@ error: postcondition not satisfied
     |     ---------------------------------------------------------- at the end of the function body
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |                                                                              ^^^^^^^^^^^^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
 503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
@@ -9807,6 +9795,18 @@ note:   trigger 1 of 1:
     |
 503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
     |                                                                 ^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |                                                                              ^^^^^^^^^^^^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -10083,10 +10083,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 verification results:: 682 verified, 2 errors
 error: aborting due to 2 previous errors
@@ -10236,10 +10236,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
 
 verification results:: 682 verified, 2 errors
 error: aborting due to 2 previous errors
@@ -10266,18 +10266,6 @@ error: postcondition not satisfied
     |     ---------------------------------------------------------- at the end of the function body
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
-    |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
-    |
-503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
-    |                                                                 ^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
@@ -10288,6 +10276,18 @@ note:   trigger 1 of 1:
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
     |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+    |
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
+    |
+503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -10349,18 +10349,6 @@ error: postcondition not satisfied
     |       - at the end of the function body
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |                                                                              ^^^^^^^^^^^^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
 503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
@@ -10371,6 +10359,18 @@ note:   trigger 1 of 1:
     |
 503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
     |                                                                 ^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |                                                                              ^^^^^^^^^^^^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -10507,18 +10507,6 @@ note: recommendation not met
      = note: recommendation not met
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |                                                                              ^^^^^^^^^^^^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
 503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
@@ -10529,6 +10517,18 @@ note:   trigger 1 of 1:
     |
 503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
     |                                                                 ^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |                                                                              ^^^^^^^^^^^^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -10543,10 +10543,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 verification results:: 683 verified, 1 errors
 error: aborting due to 1 previous error
@@ -10705,18 +10705,6 @@ error: postcondition not satisfied
      |         ----------------------------------------------- at this exit
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:502:177
-    |
-502 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:502:255
-    |
-502 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
-    |                                                                 ^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
@@ -10727,6 +10715,18 @@ note:   trigger 1 of 1:
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
     |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:502:177
+    |
+502 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:502:255
+    |
+502 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -10912,10 +10912,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
 
 verification results:: 682 verified, 2 errors
 error: aborting due to 2 previous errors
@@ -11662,6 +11662,21 @@ note: verifying module ports::snow::contracts, function snow_harness::ports::sno
 
 note: verifying module ports::snow::contracts, function snow_harness::ports::snow::contracts::write_message
 
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> cases/snow-ported/src/ports/snow/contracts.rs:289:1
+    |
+289 | pub proof fn handshake_holds(h: HandshakeState, c: Setup, s: State)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: postcondition not satisfied
+   --> cases/snow-ported/src/ports/snow/contracts.rs:301:9
+    |
+289 | pub proof fn handshake_holds(h: HandshakeState, c: Setup, s: State)
+    | ------------------------------------------------------------------- at the end of the function body
+...
+301 |         s.mixed.len() > 0 ==> h.symmetricstate.cipherstate.has_key && h.symmetricstate.cipherstate.n == s.n && h.symmetricstate.cipherstate.cipher.key() == key_octets(c.suite, c.name, Key::Handshake(s.mixed)),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+
 error: postcondition not satisfied
    --> cases/snow-ported/src/ports/snow/contracts.rs:302:9
     |
@@ -11679,21 +11694,6 @@ error: postcondition not satisfied
 ...
 303 |         has_channel(h.cipherstates.1, c, match s.channels { Some((_, b)) => Some(b), None => None }),
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
-
-error: postcondition not satisfied
-   --> cases/snow-ported/src/ports/snow/contracts.rs:301:9
-    |
-289 | pub proof fn handshake_holds(h: HandshakeState, c: Setup, s: State)
-    | ------------------------------------------------------------------- at the end of the function body
-...
-301 |         s.mixed.len() > 0 ==> h.symmetricstate.cipherstate.has_key && h.symmetricstate.cipherstate.n == s.n && h.symmetricstate.cipherstate.cipher.key() == key_octets(c.suite, c.name, Key::Handshake(s.mixed)),
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
-
-note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
-   --> cases/snow-ported/src/ports/snow/contracts.rs:289:1
-    |
-289 | pub proof fn handshake_holds(h: HandshakeState, c: Setup, s: State)
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
    --> cases/snow-ported/src/ports/snow/contracts.rs:324:1
@@ -12159,18 +12159,6 @@ error: precondition not satisfied
      |         --------------------------------------------------------------------------------------------------- failed precondition
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
-    |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
-    |
-503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
-    |                                                                 ^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
@@ -12181,6 +12169,18 @@ note:   trigger 1 of 1:
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
     |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+    |
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
+    |
+503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -12278,10 +12278,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 verification results:: 682 verified, 2 errors
 error: aborting due to 2 previous errors
@@ -12322,18 +12322,6 @@ error: precondition not satisfied
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
-    |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
-    |
-503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
-    |                                                                 ^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
@@ -12344,6 +12332,18 @@ note:   trigger 1 of 1:
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
     |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+    |
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
+    |
+503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -12392,18 +12392,6 @@ error: precondition not satisfied
     |                     -------------------------------------- failed precondition
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |                                                                              ^^^^^^^^^^^^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
 503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
@@ -12414,6 +12402,18 @@ note:   trigger 1 of 1:
     |
 503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
     |                                                                 ^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |                                                                              ^^^^^^^^^^^^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -12428,10 +12428,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 verification results:: 683 verified, 1 errors
 error: aborting due to 1 previous error
@@ -12491,10 +12491,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 verification results:: 683 verified, 1 errors
 error: aborting due to 1 previous error
@@ -12553,18 +12553,6 @@ note: recommendation not met
     = note: recommendation not met
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
-    |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |                                                                              ^^^^^^^^^^^^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
 503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
@@ -12575,6 +12563,18 @@ note:   trigger 1 of 1:
     |
 503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
     |                                                                 ^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:80
+    |
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |                                                                              ^^^^^^^^^^^^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -12861,18 +12861,6 @@ error: postcondition not satisfied
     |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
-    |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
-    |
-503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
-    |                                                                 ^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
@@ -12883,6 +12871,18 @@ note:   trigger 1 of 1:
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
     |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+    |
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
+    |
+503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -13091,10 +13091,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
 
 verification results:: 682 verified, 2 errors
 error: aborting due to 3 previous errors
@@ -13158,10 +13158,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 verification results:: 683 verified, 1 errors
 error: aborting due to 1 previous error
@@ -13229,10 +13229,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
+179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 verification results:: 683 verified, 1 errors
 error: aborting due to 1 previous error
@@ -13263,18 +13263,6 @@ error: postcondition not satisfied
     | |_____- at the end of the function body
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
-    |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
-    |
-503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
-    |                                                                 ^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
@@ -13285,6 +13273,18 @@ note:   trigger 1 of 1:
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
     |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+    |
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
+    |
+503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -13299,10 +13299,10 @@ note: Verus printed one or more automatically chosen quantifier triggers
       (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
       the theorem prover instantiates a quantifier whenever some expression matches the
       pattern specified by one of the quantifier's triggers.)
-   --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
     |
-179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
 
 verification results:: 683 verified, 1 errors
 error: aborting due to 1 previous error
@@ -13355,18 +13355,6 @@ error: postcondition not satisfied
     |           --------------- at the end of the function body
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
-    |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
-    |
-503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
-    |                                                                 ^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
@@ -13377,6 +13365,18 @@ note:   trigger 1 of 1:
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
     |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+    |
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
+    |
+503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -13487,18 +13487,6 @@ error: postcondition not satisfied
      |             ----------------------------------- at the end of the function body
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
-    |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
-    |
-503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
-    |                                                                 ^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
@@ -13509,6 +13497,18 @@ note:   trigger 1 of 1:
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
     |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+    |
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
+    |
+503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -13581,18 +13581,6 @@ error: postcondition not satisfied
     | |_____- at the end of the function body
 
 note: automatically chose triggers for this expression:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
-    |
-503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
-    |                                                                 ^^^^^^
-
-note:   trigger 1 of 1:
-   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
-    |
-503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
-    |                                                                 ^^^^^^
-
-note: automatically chose triggers for this expression:
    --> cases/snow-ported/src/ports/snow/symmetricstate.rs:179:17
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
@@ -13603,6 +13591,18 @@ note:   trigger 1 of 1:
     |
 179 | ...   ensures forall|s: State| s.mixed.len() == 0 && s.hashed.len() == 0 ==> self.stands(c, s), self.cipherstate == old(self).ciphe...
     |                                                                              ^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:177
+    |
+503 | ...nt + 1)) by { assert(b =~= end.subrange(0, b.len() as int)); assert forall|k: int| 0 <= k <= s.sealed.len() implies s.sealed.pus...
+    |                                                                 ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/snow-ported/src/ports/snow/write_proof.rs:503:255
+    |
+503 | ...int| 0 <= k <= s.sealed.len() implies s.sealed.push(x)[k] == end[k] by { assert(b[k] == end.subrange(0, b.len() as int)[k]); ass...
+    |                                                                 ^^^^^^
 
 note: Verus printed one or more automatically chosen quantifier triggers
       because it had low confidence in the chosen triggers.
@@ -14580,9 +14580,9 @@ note: verifying module ports::snow::handshakestate
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_read_message
 
-note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_write_message
-
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::new
+
+note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::_write_message
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::placed
 
@@ -14831,17 +14831,17 @@ note: verifying module ports::snow::handshakestate, function snow_harness::ports
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::read_s
 
-error: assertion failed
-    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1724:24
-     |
-1724 |         proof { assert(false); }
-     |                        ^^^^^ assertion failed
-
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::tokens_done
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_done
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_e
+
+error: assertion failed
+    --> cases/snow-ported/src/ports/snow/handshakestate.rs:1724:24
+     |
+1724 |         proof { assert(false); }
+     |                        ^^^^^ assertion failed
 
 note: verifying module ports::snow::handshakestate, function snow_harness::ports::snow::handshakestate::HandshakeState::write_message
 
