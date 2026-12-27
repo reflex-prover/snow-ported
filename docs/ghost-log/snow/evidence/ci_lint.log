@@ -1,6 +1,6 @@
-tree 46b8b049b7896ad64d59a43aae3d2766670d7e63
 JOB      RESULT     TIME   LOG
-lint     pass        98s   WORK/snow/reflex/ci-local/20261227-133649/lint.log
-logs: WORK/snow/reflex/ci-local/20261227-133649
+format   pass         4s   WORK/reflex/ci-local/20261227-185520/format.log
+lint     pass       110s   WORK/reflex/ci-local/20261227-185520/lint.log
+drift    pass       110s   WORK/reflex/ci-local/20261227-185520/drift.log
+logs: WORK/reflex/ci-local/20261227-185520
 CI (local): all green
-exit=0 wall=98s

@@ -43,7 +43,7 @@ The full list is in [spec.md](spec.md), "Assumptions and omissions".
 
 ## Results
 
-Run on 2026-12-27 with Verus 0.2026.12.20.7c69201. The logs are in [evidence/](evidence/). Everything ran on commit `@@` of this repository;
+Run on 2026-12-27 with Verus 0.2026.12.20.7c69201. The logs are in [evidence/](evidence/). Everything ran on commit `873bea9` of this repository;
 the next one adds the logs and the documents.
 
 - `check.sh`: 684 verified, 0 errors; no trusted items. `surface.py`: 163 functions of the port, 56 of them exported and each stated a second time; as many again in
@@ -51,7 +51,7 @@ the next one adds the logs and the documents.
 - `negative_controls.py`: 272 wrong versions rejected, each with the error it names: 243 by Verus and 29 by `surface.py`. They are 271 different changes: one is run by both. One other fix of F1 is accepted. The 17 wrong
   ports of the first review, the 18 of the second, the 14 of the third, the 20 of the fourth and the two of the second independent check are among them.
 - `diff.sh`: the port and upstream agree on 30,000 random sessions, of which 19,388 were built. Each of the port's 8,262,782 calls that change an
-  object of the host is one that upstream makes too, in the same order. The only difference it allows is F1's, which it met @F@ times.
+  object of the host is one that upstream makes too, in the same order. The only difference it allows is F1's, which it met 1,914 times.
 - `port_diff.sh`: 149 items as upstream, 39 changed, 7 only in the port and 28 not ported; each change is tagged and audited.
 - `recovery.sh` and reflex's `ci_local.sh lint`: passed.
 

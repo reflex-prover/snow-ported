@@ -1,0 +1,30 @@
+release, a first buffer of 0 bytes: refused with Input; the peer then read "second payload"
+  encryption 0: key 92e0.., nonce 1, 32 bytes of plaintext (the static key: true)
+  encryption 1: key 03c4.., nonce 0, 14 bytes of plaintext (the static key: false)
+  pairs of encryptions with one key and nonce: 0
+main, a first buffer of 0 bytes: refused with Input; the peer then read "second payload"
+  encryption 0: key bcaf.., nonce 1, 32 bytes of plaintext (the static key: true)
+  encryption 1: key 14ea.., nonce 0, 14 bytes of plaintext (the static key: false)
+  pairs of encryptions with one key and nonce: 0
+older, a first buffer of 0 bytes: refused with Input; the peer then read "second payload"
+  encryption 0: key 96ad.., nonce 1, 32 bytes of plaintext (the static key: true)
+  encryption 1: key 105f.., nonce 0, 14 bytes of plaintext (the static key: false)
+  pairs of encryptions with one key and nonce: 0
+release, a first buffer of 60 bytes: refused with Input; the peer then read "second payload"
+  encryption 0: key 26ac.., nonce 1, 32 bytes of plaintext (the static key: true)
+  encryption 1: key 26ac.., nonce 1, 32 bytes of plaintext (the static key: true)
+  encryption 2: key 297c.., nonce 0, 14 bytes of plaintext (the static key: false)
+  one key and nonce twice; same associated data: true, same plaintext: true, same ciphertext: true
+  pairs of encryptions with one key and nonce: 1
+main, a first buffer of 60 bytes: refused with Input; the peer then read "second payload"
+  encryption 0: key 0c5e.., nonce 1, 32 bytes of plaintext (the static key: true)
+  encryption 1: key 0c5e.., nonce 1, 32 bytes of plaintext (the static key: true)
+  encryption 2: key b11d.., nonce 0, 14 bytes of plaintext (the static key: false)
+  one key and nonce twice; same associated data: true, same plaintext: true, same ciphertext: true
+  pairs of encryptions with one key and nonce: 1
+older, a first buffer of 60 bytes: refused with Input; the peer then read "second payload"
+  encryption 0: key 9f11.., nonce 1, 32 bytes of plaintext (the static key: true)
+  encryption 1: key 9f11.., nonce 1, 32 bytes of plaintext (the static key: true)
+  encryption 2: key 16d5.., nonce 0, 14 bytes of plaintext (the static key: false)
+  one key and nonce twice; same associated data: true, same plaintext: true, same ciphertext: true
+  pairs of encryptions with one key and nonce: 1
